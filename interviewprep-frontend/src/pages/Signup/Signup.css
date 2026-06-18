@@ -1,0 +1,119 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+body {
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(135deg, #cdb4db, #219ebc);
+}
+
+
+.signup-container {
+  width: 380px;
+  margin: 50px auto;
+  border: 1px solid #808080;
+  border-radius: 20px;
+  padding: 20px;
+  background-color: white;
+  box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.5);
+}
+
+.signup-container h2,
+p {
+  text-align: center;
+}
+
+.signup-container p {
+  margin-top: 12px;
+  margin-bottom: 22px;
+}
+
+.input-container {
+  margin-bottom: 16px;
+}
+
+.input-container input {
+  width: 100%;
+  padding: 8px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: 1px solid #808080;
+}
+
+.input-container label {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.email-container {
+  margin-bottom: 16px;
+}
+
+.email-container input {
+  width: 100%;
+  padding: 8px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: 1px solid #808080;
+}
+
+.email-container label {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.password-container {
+  margin-bottom: 16px;
+}
+
+.password-container input {
+  width: 100%;
+  font-size: 15px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #808080;
+}
+
+.password-container label {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.confirm-password-container {
+  margin-bottom: 20px;
+}
+
+.confirm-password-container input {
+  width: 100%;
+  padding: 8px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: 1px solid #808080;
+}
+
+.confirm-password-container label {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.account-btn {
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+  color: #ffffff;
+  background-color: rgb(95, 95, 240);
+  padding: 10px;
+  font-size: 16px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.5s;
+}
+
+.account-btn:hover {
+  background-color: rgb(72, 72, 182);
+}

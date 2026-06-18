@@ -1,0 +1,107 @@
+
+.activities-container {
+  border: 1px solid #c2c0c0;
+  border-radius: 18px;
+  width: 100%;
+  background-color: #ffffff;
+  margin-top: 40px;
+  padding-bottom: 12px;
+}
+
+.activity-container-header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.activity-container-header {
+  border: 1px solid #c2c0c0;
+  width: 100%;
+  padding: 20px;
+  border-top: none;
+  border-inline: none;
+}
+
+.move-right-btn-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  color: #4361ee;
+}
+
+.move-right-btn {
+  color: #4361ee;
+}
+
+.move-right-btn-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.move-right-btn {
+  background: none;
+  border: none;
+}
+
+.recent-activity {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #c2c0c0;
+  width: 100%;
+  padding: 15px;
+  background-color: #ffffff;
+}
+
+.recent-activity-left-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.clock-container {
+  background-color: rgb(67, 97, 238, 0.2);
+  padding: 10px;
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.first-clock-icon {
+  color: #4361ee;
+}
+
+.second-clock-icon {
+  color: #38b000;
+}
+
+.third-clock-icon {
+  color: #be95c4;
+}
+
+.fourth-clock-icon {
+  color: #ff9500;
+}
+
+.main-heading {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sub-heading {
+  font-size: 13px;
+  color: #8f8c8c;
+}
+
+.activity-time-para {
+  color: #8f8c8c;
+  font-size: 12px;
+}
+
+.last-recent-activity {
+  border-bottom: none;
+}

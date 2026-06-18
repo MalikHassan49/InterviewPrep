@@ -1,0 +1,42 @@
+
+header {
+  position: fixed;
+  top: 0;
+  left: 200px;
+  width: calc(100% - 200px);
+  height: 58px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #c2c0c0;
+  padding-inline: 20px;
+  margin-left: -1px;
+  background-color: #ffffff;
+  z-index: 1000;
+}
+
+.header-right-container {
+  display: flex;
+  text-align: end;
+  gap: 10px;
+}
+
+.header-credentials-container .email {
+  font-size: 13px;
+  color: #c2c0c0;
+}
+
+.header-short-name-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid gray;
+  text-align: center;
+  padding: 8px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  border: none;
+  background-color: #4361ee;
+}

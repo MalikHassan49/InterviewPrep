@@ -1,0 +1,387 @@
+aside {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200px;
+  height: 100vh;
+  border: 1px solid #c2c0c0;
+  background-color: #ffffff;
+}
+
+.interviewprep-logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #c2c0c0;
+  padding: 13px;
+  margin-top: -1px;
+  margin-left: -1px;
+  margin-right: -1px;
+  margin-bottom: -1px;
+}
+
+.logo-icon {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #4361ee;
+  color: #ffffff;
+  border-radius: 45%;
+}
+
+.navigation-container {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding-top: 20px;
+  padding-inline: 8px;
+  position: relative;
+}
+
+.navigation-container h5 {
+  font-size: 13px;
+  color: #808080;
+  margin-bottom: 10px;
+  margin-left: 6px;
+}
+
+.dashboard-navigation-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #808080;
+  border: 1px solid #808080;
+  border: none;
+  padding-block: 8px;
+  padding-left: 5px;
+  padding-right: 66px;
+  border-radius: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.dashboard-navigation-container.active {
+  background-color: rgb(72, 149, 239, 0.1);
+}
+
+.dashboard-navigation-container.active p {
+  color: #4361ee;
+}
+
+.dashboard-navigation-container.active .dashboard-icon {
+  color: #4361ee;
+}
+
+.dashboard-navigation-container p {
+  color: #808080;
+  transition: color 0.3s ease;
+}
+
+.dashboard-navigation-container:hover:not(.active) {
+  background-color: rgb(168, 166, 166, 0.1);
+}
+
+.dashboard-navigation-container:hover:not(.active) p {
+  color: #000000;
+}
+
+.upload-resume-navigation-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #808080;
+  border: 1px solid #808080;
+  padding-block: 8px;
+  padding-left: 5px;
+  padding-right: 34px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  margin-top: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.upload-resume-navigation-container.active {
+  background-color: rgb(72, 149, 239, 0.1);
+}
+
+.upload-resume-navigation-container.active p {
+  color: #4361ee;
+}
+
+.upload-resume-navigation-container.active .upload-icon {
+  color: #4361ee;
+}
+
+.upload-resume-navigation-container p {
+  color: #808080;
+  transition: color 0.3s ease;
+}
+
+.upload-resume-navigation-container:hover:not(.active) {
+  background-color: rgb(168, 166, 166, 0.1);
+}
+
+.upload-resume-navigation-container:hover:not(.active) p {
+  color: #000000;
+}
+
+.filetext-navigation-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #808080;
+  border: 1px solid #808080;
+  padding-block: 8px;
+  padding-left: 5px;
+  padding-right: 27px;
+  border-radius: 10px;
+  border: none;
+  margin-top: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.filetext-navigation-container.active {
+  background-color: rgb(72, 149, 239, 0.1);
+}
+
+.filetext-navigation-container.active p {
+  color: #4361ee;
+}
+
+.filetext-navigation-container.active .filetext-icon {
+  color: #4361ee;
+}
+
+.filetext-navigation-container p {
+  color: #808080;
+  transition: color 0.3s ease;
+}
+
+.filetext-navigation-container:hover:not(.active) {
+  background-color: rgb(168, 166, 166, 0.1);
+}
+
+.filetext-navigation-container:hover:not(.active) p {
+  color: #000000;
+}
+
+.messagesquare-navigation-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #808080;
+  border: 1px solid #808080;
+  padding-block: 8px;
+  padding-left: 5px;
+  padding-right: 72px;
+  border-radius: 10px;
+  margin-top: 5px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s all;
+}
+
+.messagesquare-navigation-container.active {
+  background-color: rgb(72, 149, 239, 0.1);
+}
+
+.messagesquare-navigation-container.active p {
+  color: #4361ee;
+}
+
+.messagesquare-navigation-container.active .message-square-icon {
+  color: #4361ee;
+}
+
+.messagesquare-navigation-container p {
+  color: #808080;
+  transition: color 0.3s ease;
+}
+
+.messagesquare-navigation-container:hover:not(.active) {
+  background-color: rgb(168, 166, 166, 0.1);
+}
+
+.messagesquare-navigation-container:hover:not(.active) p {
+  color: #000000;
+}
+
+
+.mock-interview-navigation-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #808080;
+  border: 1px solid #808080;
+  padding-block: 8px;
+  padding-left: 5px;
+  padding-right: 40px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  margin-top: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.mock-interview-navigation-container.active {
+  background-color: rgb(72, 149, 239, 0.1);
+}
+
+.mock-interview-navigation-container.active p {
+  color: #4361ee;
+}
+
+.mock-interview-navigation-container.active .mock-interview-icon {
+  color: #4361ee;
+}
+
+.mock-interview-navigation-container p {
+  color: #808080;
+  transition: color 0.3s ease;
+}
+
+.mock-interview-navigation-container:hover:not(.active) {
+  background-color: rgb(168, 166, 166, 0.1);
+}
+
+.mock-interview-navigation-container:hover:not(.active) p {
+  color: #000000;
+}
+
+.chart-column-navigation-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #808080;
+  border: 1px solid #808080;
+  padding-block: 8px;
+  padding-left: 5px;
+  padding-right: 71px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  margin-top: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.chart-column-navigation-container.active {
+  background-color: rgb(72, 149, 239, 0.1);
+}
+
+.chart-column-navigation-container.active p {
+  color: #4361ee;
+}
+
+.chart-column-navigation-container.active .chart-column-icon {
+  color: #4361ee;
+}
+
+.chart-column-navigation-container p {
+  color: #808080;
+  transition: color 0.3s ease;
+}
+
+.chart-column-navigation-container:hover:not(.active) {
+  background-color: rgb(168, 166, 166, 0.1);
+}
+
+.chart-column-navigation-container:hover:not(.active) p {
+  color: #000000;
+}
+
+.user-profile-navigation-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #808080;
+  border: 1px solid #808080;
+  padding-block: 8px;
+  padding-left: 5px;
+  padding-right: 92px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  margin-top: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.user-profile-navigation-container.active {
+  background-color: rgb(72, 149, 239, 0.1);
+}
+
+.user-profile-navigation-container.active p {
+  color: #4361ee;
+}
+
+.user-profile-navigation-container.active .user-profile-icon {
+  color: #4361ee;
+}
+
+.user-profile-navigation-container p {
+  color: #808080;
+  transition: color 0.3s ease;
+}
+
+.user-profile-navigation-container:hover:not(.active) {
+  background-color: rgb(168, 166, 166, 0.1);
+}
+
+.user-profile-navigation-container:hover:not(.active) p {
+  color: #000000;
+}
+
+.logout-btn-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  position: absolute;
+  bottom: -205px;
+  font-size: 14px;
+  color: #808080;
+  border: 1px solid #808080;
+  padding-block: 8px;
+  padding-left: 5px;
+  padding-right: 88px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  margin-top: 5px;
+  transition: background-color 0.5s ease;
+}
+
+.logout-btn-container p {
+  color: #808080;
+  transition: color 0.3s ease;
+}
+
+.logout-btn-container:hover {
+  background-color: rgb(231, 166, 173, 0.5);
+}
+
+.logout-btn-container:hover p {
+  color: #ef233c;
+}
+
+.logout-btn-container:hover .logout-logo {
+  color: #ef233c;
+}

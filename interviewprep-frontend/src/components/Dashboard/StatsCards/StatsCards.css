@@ -1,0 +1,55 @@
+.user-interview-credentials-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.user-interview-container {
+  width: 310px;
+  height: 140px;
+  border: 1px solid grey;
+  border-radius: 10px;
+  padding: 18px;
+  border: none;
+  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.3);
+  background-color: #ffffff;
+}
+
+.interview-upper-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.interview-upper-container p {
+  color: #808080;
+  font-size: 15px;
+}
+
+.interview-video-container {
+  background-color: rgb(67, 97, 238, 0.2);
+  padding: 8px;
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.interview-video-icon {
+  color: #4361ee;
+}
+
+.interview-file-icon {
+  color: #38b000;
+}
+
+.interview-lower-container {
+  margin-top: 20px;
+}
+
+.interview-lower-container p {
+  font-size: 12px;
+  color: #a09e9e;
+  margin-top: 5px;
+}

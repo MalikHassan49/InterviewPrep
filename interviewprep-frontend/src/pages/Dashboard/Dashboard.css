@@ -1,0 +1,21 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+.dashboard-container {
+  display: flex;
+}
+
+main {
+  margin-left: 200px;
+  width: calc(100% - 200px);
+  background-color: whitesmoke;
+}
+
+.dashboard-welcome-section {
+  padding: 25px;
+  margin-top: 70px;
+}

@@ -30,23 +30,30 @@ p {
   text-align: center;
 }
 
-.email-container input {
-  width: 100%;
-  padding: 10px;
-  font-size: 15px;
-  border-radius: 8px;
-  border: 1px solid #808080;
-  margin-top: 30px;
-  margin-bottom: 20px;
+.login-email-container {
+  margin-top: 10px;
 }
 
-.password-container input {
+.login-email-container input {
   width: 100%;
   padding: 10px;
   font-size: 15px;
   border-radius: 8px;
   border: 1px solid #808080;
-  margin-bottom: 20px;
+  margin-bottom: 10px; 
+}
+
+.login-password-container {
+  margin-bottom: 10px;
+}
+
+.login-password-container input {
+  width: 100%;
+  padding: 10px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: 1px solid #808080;
+  margin-bottom: 10px;
 }
 
 .signIn-btn {
@@ -64,4 +71,9 @@ p {
 
 .signIn-btn:hover {
   background-color: rgb(72, 72, 182);
+}
+
+.signUp-btn {
+  margin-left: 5px;
+  text-decoration: none;
 }

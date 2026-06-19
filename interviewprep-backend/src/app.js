@@ -1,10 +1,14 @@
 import express, { urlencoded } from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
+import { env } from "./config/env.js";
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+  origin: env.CORS_ORIGIN,
+  credentials: true
+}));
 app.use(express.json({ limit: '16kb'}));
 app.use(urlencoded({extended: true, limit: '15kb'}));
 app.use(cookieParser());
@@ -13,6 +17,6 @@ app.use(cookieParser());
 import userRouter from "./routes/auth.routes.js";
 
 // declare routes
-userRouter.use("/api/auth/users", userRouter);
+app.use("/api/v1/auth", userRouter);
 
 export { app }

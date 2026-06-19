@@ -1,32 +1,57 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useAuth } from '../../hooks/useAuth';
+import toast from 'react-hot-toast';
+import { useNavigate } from 'react-router-dom';
 import { loginUser } from '../../services/auth.service';
 import './Login.css';
 
 function Login() {
+  const { setUser } = useAuth();
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleLogin = async (e) => {
     e.preventDefault();
+    if (!email.trim() || !password.trim()) {
+      toast.error("All field are required");
+      return;
+    }
 
     try {
+      setLoading(true);
       const response = await loginUser({
         email,
         password
       });
       console.log("Login Response: ", response);
+      toast.success("Login Successful");
+      if (response?.success) {
+        setUser(response.data.data);
+        navigate("/dashboard");
+      }
     } catch (error) {
       console.log(error);
     }
+    finally {
+      setLoading(false);
+    }
   }
   return (
-    <form className='layout-container'>
+    <form
+      className='layout-container'
+      onSubmit={handleLogin}
+    >
       <div className='login-container'>
         <h2>Sign in</h2>
         <p>Welcome back-let's get you prepped</p>
-        <div className='email-container'>
+        <div className='login-email-container'>
+          <label htmlFor="email">Email</label>
           <input
             type="email"
+            name='email'
             value={email}
             onChange={(e) => {
               setEmail(e.target.value);
@@ -34,10 +59,12 @@ function Login() {
             placeholder='Email'
             required />
         </div>
-        <div className='password-container'>
+        <div className='login-password-container'>
+          <label htmlFor="password">Password</label>
           <input
             type="password"
             value={password}
+            name='password'
             onChange={(e) => {
               setPassword(e.target.value);
             }}
@@ -46,11 +73,13 @@ function Login() {
         </div>
         <button
           type='submit'
-          onClick={handleLogin}
           className='signIn-btn'
-        >Sign in
+          disabled={loading}
+        >{loading ? "Signing In..." : "Sign In"}
         </button>
-        <p>Don't have an account&#63; <a href="">Sign Up</a></p>
+        <p>Don't have an account&#63;
+          <Link className='signUp-btn' to="/signup">Sign Up</Link>
+        </p>
       </div>
     </form>
   )

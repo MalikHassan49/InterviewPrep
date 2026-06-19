@@ -19,10 +19,9 @@ export const loginUser = async (userData) => {
 }
 
 // logout user
-export const logoutUser = async (userData) => {
+export const logoutUser = async () => {
   const response = await axiosInstance.post(
     "/api/v1/auth/logout",
-    userData
   );
   return response.data;
 }
@@ -31,7 +30,7 @@ export const logoutUser = async (userData) => {
 export const getCurrentUser = async () => {
   const response = await axiosInstance.get(
     "/api/vi/auth/current-user");
-    return response.data;
+  return response.data;
 }
 
 // Refresh Token

@@ -16,6 +16,7 @@ h1 {
 
 .welcome-upper-container p {
   font-size: 15px;
+  text-align: start;
 }
 
 .welcome-lower-container {

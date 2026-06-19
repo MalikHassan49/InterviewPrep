@@ -1,9 +1,27 @@
 import { useState } from 'react';
 import './Sidebar.css'
 import { Sparkles, User, FileText, LayoutDashboard, Upload, Video, ChartColumn, MessageSquare, LogOut } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import toast from 'react-hot-toast';
+import { logoutUser } from '../../../services/auth.service';
+
 
 function Sidebar() {
   const [activeMenu, setActiveMenu] = useState("dashboard");
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    try {
+      const response = await logoutUser();
+
+      if (response?.success) {
+        toast.success("Logout successfully");
+        navigate("/login");
+      }
+    } catch (error) {
+      toast.error(error?.response?.data?.message || "Logout Failed");
+    }
+  }
 
   return (
     <>
@@ -95,11 +113,9 @@ function Sidebar() {
             <p>Profile</p>
           </div>
           <div className='logout-layout-container'>
-            <div 
-            className='logout-btn-container'
-            onClick={() => {
-              
-            }}
+            <div
+              className='logout-btn-container'
+              onClick={handleLogout}
             >
               <LogOut className='logout-logo' size={16} />
               <p>Logout</p>

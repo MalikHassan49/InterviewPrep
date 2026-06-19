@@ -33,7 +33,7 @@ p {
 }
 
 .input-container {
-  margin-bottom: 16px;
+  margin-bottom: 10px;
 }
 
 .input-container input {
@@ -50,7 +50,7 @@ p {
 }
 
 .email-container {
-  margin-bottom: 16px;
+  margin-bottom: 10px;
 }
 
 .email-container input {
@@ -67,7 +67,7 @@ p {
 }
 
 .password-container {
-  margin-bottom: 16px;
+  margin-bottom: 10px;
 }
 
 .password-container input {

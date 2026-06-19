@@ -1,21 +1,38 @@
 import { useState } from 'react'
+import toast from 'react-hot-toast';
+import { useNavigate } from 'react-router-dom';
 import './Signup.css'
 import { registerUser } from '../../services/auth.service';
 
 function Signup() {
+  const navigate = useNavigate();
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleSignUp = async (e) => {
     e.preventDefault();
+    console.log({
+      username,
+      email,
+      password,
+      confirmPassword
+    });
+
+    // if (!username.trim() || !email.trim() || password.trim() || !confirmPassword.trim()) {
+    //   toast.error("All fields are required");
+    //   return;
+    // }
 
     if (password !== confirmPassword) {
-      alert("Password do not match");
+      toast.error("Password do not match");
+      return;
     }
 
     try {
+      setLoading(true);
       const response = await registerUser({
         username,
         email,
@@ -23,26 +40,35 @@ function Signup() {
       });
 
       console.log("Registration response: ", response);
-      alert("Account created successfully!");
+      toast.success("Account created successfully!");
+      if (response?.success) {
+        navigate("/dashboard");
+      }
     } catch (error) {
       console.log(error);
-      alert(error?.response?.data?.message || "Registration Failed");
+      toast.error(error?.response?.data?.message || "Registration Failed");
     }
-  }
+    finally {
+      setLoading(false);
+    }
+  };
 
   return (
-    <form className='signup-container'>
+    <form
+      className='signup-container'
+      onSubmit={handleSignUp}
+    >
       <h2>Create Account</h2>
       <p>Start your interview prep journey today.</p>
       <div className='input-container'>
-        <label htmlFor="name">Username</label>
+        <label htmlFor="username">Username</label>
         <input
           type="text"
           value={username}
           onChange={(e) => {
             setUsername(e.target.value);
           }}
-          name='name'
+          name='username'
           placeholder='Username' />
       </div>
       <div className='email-container'>
@@ -83,8 +109,8 @@ function Signup() {
       <button
         type='submit'
         className='account-btn'
-        onClick={handleSignUp}
-      >Create Account</button>
+        disabled={loading}
+      >{loading ? "Creating..." : "Create Account"}</button>
     </form>
   )
 }

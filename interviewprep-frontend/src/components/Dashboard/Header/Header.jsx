@@ -1,6 +1,9 @@
 import './Header.css'
+import { useAuth } from '../../../hooks/useAuth'
 
 function Header() {
+  const { user } = useAuth();
+
   return (
     <>
       <header>
@@ -9,11 +12,11 @@ function Header() {
         </div>
         <div className='header-right-container'>
           <div className='header-credentials-container'>
-            <p className='username'>Hassan Raza</p>
-            <p className='email'>hassan.raza.developer9@gmail.com</p>
+            <p className='username'>{user?.username}</p>
+            <p className='email'>{user?.email}</p>
           </div>
           <div className='header-short-name-container'>
-            <p>HR</p>
+            <p>{user?.username?.slice(0, 2).toUpperCase()}</p>
           </div>
         </div>
       </header>

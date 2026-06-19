@@ -9,6 +9,7 @@ import bcrypt from "bcryptjs";
 
 
 const registerUser = asyncHandler(async (req, res) => {
+  console.log("Register user API HIT!");
   const { username, email, password } = req.body;
 
   const alreadyExist = await User.findOne({ email });
@@ -40,6 +41,7 @@ const registerUser = asyncHandler(async (req, res) => {
 });
 
 const loginUser = asyncHandler(async (req, res) => {
+  console.log("Login API HIT!");
   const { email, password } = req.body;
 
   const user = await User.findOne({ email }).select("+password");
@@ -72,6 +74,7 @@ const loginUser = asyncHandler(async (req, res) => {
 });
 
 const logoutUser = asyncHandler(async (req, res) => {
+  console.log("Logout API HIT!");
   const userId = req.user._id;
 
   await User.findByIdAndUpdate(userId, {
@@ -98,7 +101,8 @@ const logoutUser = asyncHandler(async (req, res) => {
 });
 
 const getCurrentUser = asyncHandler(async (req, res) => {
-  const userId = req.user._id;
+  console.log("Current user API HIT!");
+  const userId = req.user.userId;
 
   const currentUser = await User.findById(userId).select("-refreshToken");
 
@@ -121,7 +125,7 @@ const generateAccessRefreshToken = asyncHandler(async (req, res) => {
   const incomingRefreshToken = req.cookies?.refreshToken || "";
 
   if (!incomingRefreshToken) {
-    throw new ApiError(400, "Refresh Token invalid or expired!");
+    throw new ApiError(401, "Refresh Token invalid or expired!");
   }
 
   const decodedToken = await jwt.verify(incomingRefreshToken, env.REFRESH_TOKEN_SECRET);
@@ -140,12 +144,12 @@ const generateAccessRefreshToken = asyncHandler(async (req, res) => {
     throw new ApiError(400, "Refresh Token is invalid");
   }
 
-  const { accessToken, newRefreshToken } = await user.generateTokens();
+  const { accessToken, refreshToken } = await user.generateTokens();
 
   return res
     .status(200)
     .cookie("accessToken", accessToken, cookieOptions)
-    .cookie("refreshToken", newRefreshToken, cookieOptions)
+    .cookie("refreshToken", refreshToken, cookieOptions)
     .json(
       new ApiResponse(
         200,

@@ -21,6 +21,10 @@ header {
   gap: 10px;
 }
 
+.header-credentials-container .username {
+  text-align: end;
+}
+
 .header-credentials-container .email {
   font-size: 13px;
   color: #c2c0c0;

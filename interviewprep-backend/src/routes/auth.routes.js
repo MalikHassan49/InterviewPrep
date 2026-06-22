@@ -8,7 +8,7 @@ const router = express.Router();
 
 router.route("/register").post(validate(registerSchema), registerUser);
 router.route("/login").post(loginUser);
-router.route("/current-user").get(getCurrentUser);
+router.route("/current-user").get(verifyJWT, getCurrentUser);
 router.route("/logout").post(verifyJWT, logoutUser);
 
 export default router;

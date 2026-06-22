@@ -9,14 +9,17 @@ app.use(cors({
   origin: env.CORS_ORIGIN,
   credentials: true
 }));
-app.use(express.json({ limit: '16kb'}));
-app.use(urlencoded({extended: true, limit: '15kb'}));
+app.use(express.json({ limit: '16kb' }));
+app.use(urlencoded({ extended: true, limit: '15kb' }));
 app.use(cookieParser());
 
 // import routes
 import userRouter from "./routes/auth.routes.js";
+import resumeRouter from "./routes/resume.routes.js";
 
 // declare routes
 app.use("/api/v1/auth", userRouter);
+app.use("/api/v1/resumes", resumeRouter);
+
 
 export { app }

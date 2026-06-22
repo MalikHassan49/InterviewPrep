@@ -4,14 +4,58 @@ import Login from './pages/Login/Login'
 import Signup from './pages/Signup/Signup'
 import Dashboard from './pages/Dashboard/Dashboard'
 
+import ProtectedRoute from './routes/ProtectedRoute'
+import GuestRoute from './routes/GuestRoute'
+import { useAuth } from './hooks/useAuth'
+import Loader from './components/Loader/Loader'
+import ResumeUploadBox from './components/Resume/ResumeUploadBox/ResumeUploadBox'
+import ResumeCard from './components/Resume/ResumeCard/ResumeCard'
+import UploadResume from './pages/UploadResume/UploadResume'
+
 function App() {
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return <Loader />
+  }
 
   return (
     <Routes>
-      <Route path='/' element={<Navigate to="/login" />} />
-      <Route path='/signup' element={<Signup />} />
-      <Route path='/login' element={<Login />} />
-      <Route path='/dashboard' element={<Dashboard />} />
+      <Route path='/'
+        element={
+          user
+            ? <Navigate to="/dashboard" replace />
+            : <Navigate to="/login" replace />
+        } />
+      <Route path='/signup'
+        element={
+          <GuestRoute>
+            <Signup />
+          </GuestRoute>
+        }
+      />
+      <Route path='/login'
+        element={
+          <GuestRoute>
+            <Login />
+          </GuestRoute>
+        }
+      />
+      <Route path='/dashboard'
+        element={
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        }
+      />
+     
+      <Route path='/upload-resume'
+        element={
+          <ProtectedRoute>
+            <UploadResume />
+          </ProtectedRoute>
+        }
+      />
     </Routes>
   )
 }

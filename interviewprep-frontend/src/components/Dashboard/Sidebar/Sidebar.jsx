@@ -4,22 +4,27 @@ import { Sparkles, User, FileText, LayoutDashboard, Upload, Video, ChartColumn, 
 import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { logoutUser } from '../../../services/auth.service';
+import { useAuth } from '../../../hooks/useAuth';
+
 
 
 function Sidebar() {
+  const { setUser } = useAuth();
   const [activeMenu, setActiveMenu] = useState("dashboard");
   const navigate = useNavigate();
 
   const handleLogout = async () => {
     try {
       const response = await logoutUser();
-
+      console.log("Logout Response: ", response);
+      setUser(null);
       if (response?.success) {
         toast.success("Logout successfully");
         navigate("/login");
       }
     } catch (error) {
       toast.error(error?.response?.data?.message || "Logout Failed");
+      console.log("Logout Error: ", error);
     }
   }
 
@@ -52,6 +57,7 @@ function Sidebar() {
             }`}
             onClick={() => {
               setActiveMenu("upload-resume")
+              navigate("/upload-resume")
             }}
           >
             <Upload className='upload-icon' size={16} />

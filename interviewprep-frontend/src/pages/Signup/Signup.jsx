@@ -3,9 +3,11 @@ import toast from 'react-hot-toast';
 import { useNavigate } from 'react-router-dom';
 import './Signup.css'
 import { registerUser } from '../../services/auth.service';
+import { useAuth } from '../../hooks/useAuth';
 
 function Signup() {
   const navigate = useNavigate();
+  const { setUser } = useAuth();
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -21,10 +23,10 @@ function Signup() {
       confirmPassword
     });
 
-    // if (!username.trim() || !email.trim() || password.trim() || !confirmPassword.trim()) {
-    //   toast.error("All fields are required");
-    //   return;
-    // }
+    if (!username.trim() || !email.trim() || !password.trim() || !confirmPassword.trim()) {
+      toast.error("All fields are required");
+      return;
+    }
 
     if (password !== confirmPassword) {
       toast.error("Password do not match");
@@ -42,6 +44,7 @@ function Signup() {
       console.log("Registration response: ", response);
       toast.success("Account created successfully!");
       if (response?.success) {
+        setUser(response?.data);
         navigate("/dashboard");
       }
     } catch (error) {

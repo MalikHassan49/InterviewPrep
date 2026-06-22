@@ -29,7 +29,7 @@ function Login() {
       console.log("Login Response: ", response);
       toast.success("Login Successful");
       if (response?.success) {
-        setUser(response.data.data);
+        setUser(response.data);
         navigate("/dashboard");
       }
     } catch (error) {

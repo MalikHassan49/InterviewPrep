@@ -1,0 +1,214 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+.resume-card-container {
+  display: flex;
+}
+
+.resume-card-section {
+  padding: 25px;
+  margin-top: 70px;
+  width: 100%;
+  min-height: calc(100vh - 12vh);
+  background-color: whitesmoke;
+}
+
+.resume-card-main-heading-container p {
+  text-align: start;
+  color: gray;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.user-resume-credentials-container {
+  width: 600px;
+  min-height: 350px;
+  border: 1px solid gray;
+  background-color: #ffffff;
+  border-radius: 10px;
+  margin-top: 30px;
+}
+
+.user-resume-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid gray;
+  width: 100%;
+  padding: 15px;
+}
+
+.circle-check-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  color: #4361ee;
+  font-size: 10px;
+  font-weight: 600;
+  background-color: rgb(219, 222, 236, 0.5);
+  padding: 4px 8px;
+  border-radius: 20px;
+}
+
+.circle-check-container .circle-check {
+  width: 12px;
+}
+
+.resume-credentials {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 16px;
+  margin: 20px;
+  width: 93.5%;
+  border-radius: 10px;
+  padding: 15px;
+  background-color: whitesmoke;
+  border: 1px solid rgb(128, 128, 128, 0.3);
+}
+
+.resume-icon-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  padding: 8px;
+  border-radius: 35%;
+  color: #4361ee;
+  background-color: rgb(67, 97, 238, 0.15);
+}
+
+.resume-name p {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.resume-name {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  text-align: center;
+}
+
+.resume-size-date p {
+  color: gray;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.info-icon {
+  width: 20px;
+}
+
+.btns-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px;
+  gap: 15px;
+}
+
+.analyze-resume-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  color: #ffffff;
+  background-color: rgb(67, 97, 238);
+  padding: 5px 7px;
+  font-size: 13px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.analyze-resume-btn .chart-icon {
+  width: 15px;
+}
+
+.analyze-resume-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0px 0px 8px 2px rgb(67, 97, 238, 0.5);
+}
+
+.view-btn,
+.download-btn,
+.replace-btn,
+.delete-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  border-radius: 12px;
+  padding: 4px 10px;
+  color: gray;
+  background-color: whitesmoke;
+  border: 1px solid rgb(128, 128, 128, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.eye-icon,
+.download-icon,
+.replace-icon,
+.delete-icon {
+  width: 15px;
+}
+
+.view-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0px 0px 8px 2px rgb(128, 128, 128, 0.3);
+}
+
+.download-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0px 0px 8px 2px rgb(128, 128, 128, 0.3);
+}
+
+.replace-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0px 0px 8px 2px rgb(128, 128, 128, 0.3);
+}
+
+.delete-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0px 0px 8px 2px rgb(128, 128, 128, 0.3);
+}
+
+.delete-btn {
+  color: red;
+  margin-left: 20px;
+}
+
+.analyze-resume-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+  font-size: 14px;
+  width: 600px;
+  border: 1px solid gray;
+  background-color: #ffffff;
+  border-radius: 10px;
+  margin-left: 25px;
+  margin-top: -40px;
+  margin-bottom: 40px;
+  padding: 25px;
+}
+
+.analyze-resume-container .upper-para {
+  color: #4361ee;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.analyze-resume-container .lower-para {
+  text-align: start;
+  font-size: 13px;
+}

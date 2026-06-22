@@ -75,7 +75,7 @@ const loginUser = asyncHandler(async (req, res) => {
 
 const logoutUser = asyncHandler(async (req, res) => {
   console.log("Logout API HIT!");
-  const userId = req.user._id;
+  const userId = req.user?._id;
 
   await User.findByIdAndUpdate(userId, {
     $unset: {
@@ -102,7 +102,7 @@ const logoutUser = asyncHandler(async (req, res) => {
 
 const getCurrentUser = asyncHandler(async (req, res) => {
   console.log("Current user API HIT!");
-  const userId = req.user.userId;
+  const userId = req.user?._id;
 
   const currentUser = await User.findById(userId).select("-refreshToken");
 

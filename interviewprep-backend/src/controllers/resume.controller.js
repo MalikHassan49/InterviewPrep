@@ -104,6 +104,7 @@ const deleteResume = asyncHandler(async (req, res) => {
 })
 
 const replaceResume = asyncHandler(async (req, res) => {
+  console.log("Replace Resume API HIT!");
   const localFilePath = req.file?.path;
   const userId = req.user?._id;
 
@@ -129,7 +130,7 @@ const replaceResume = asyncHandler(async (req, res) => {
 
   const deletedFile = await removeFromCloudinary(oldResume.publicId);
 
-  if (!deletedFile) {
+  if (!deletedFile && deletedFile.result != "ok") {
     throw new ApiError(500, "Failed to delete old Resume from cloudinary");
   }
 

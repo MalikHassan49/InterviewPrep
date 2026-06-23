@@ -25,3 +25,20 @@ export const deleteResume = async () => {
   );
   return response.data;
 }
+
+//replace Resume
+export const replaceResume = async (formData) => {
+  const response = await axiosInstance.patch(
+    "/api/v1/resumes/replace-resume",
+    formData
+  );
+  return response.data;
+}
+
+// analyze resume
+export const analyzeResume = async () => {
+  const response = await axiosInstance.post(
+    "/api/v1/resumes/analyze-resume"
+  );
+  return response.data;
+}

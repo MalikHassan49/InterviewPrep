@@ -9,6 +9,7 @@ import Loader from "../../components/Loader/Loader";
 function UploadResume() {
   const [resume, setResume] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [isReplacing, setIsReplacing] = useState(false);
 
   const fetchResume = async () => {
     try {
@@ -29,8 +30,21 @@ function UploadResume() {
     fetchResume();
   }, []);
 
+  console.log("Resume: ", resume);
+  console.log("replace: ", isReplacing);
+
   if (loading) {
     return <Loader />;
+  }
+
+  if (isReplacing) {
+    return (
+      <ResumeUploadBox
+        setIsReplacing={setIsReplacing}
+        setResume={setResume}
+        isReplacing={true}
+      />
+    );
   }
 
   return (
@@ -38,8 +52,11 @@ function UploadResume() {
       ? <ResumeCard
         resume={resume}
         setResume={setResume}
+        setIsReplacing={setIsReplacing}
       />
-      : <ResumeUploadBox setResume={setResume} />
+      : <ResumeUploadBox
+        setResume={setResume}
+      />
   )
 }
 

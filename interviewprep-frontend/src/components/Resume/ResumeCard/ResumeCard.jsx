@@ -3,10 +3,11 @@ import Header from "../../Dashboard/Header/Header"
 import Sidebar from "../../Dashboard/Sidebar/Sidebar"
 import { CircleCheckBig } from 'lucide-react';
 import { File, Info, Download, Eye, RefreshCcw, Trash2, ChartGantt } from 'lucide-react';
-import { deleteResume } from '../../../services/resume.service';
+import { analyzeResume, deleteResume } from '../../../services/resume.service';
 
 
-function ResumeCard({ resume, setResume }) {
+function ResumeCard({ resume, setResume, setIsReplacing }) {
+
   console.log("Resume", resume);
 
   const handleViewResume = () => {
@@ -30,12 +31,15 @@ function ResumeCard({ resume, setResume }) {
 
   const handleDownloadResume = () => {
     if (!resume?.resumeUrl) return;
-    const link = document.createElement("a");
-    link.href = resume.resumeUrl;
-    link.download = resume.originalName;
-    document.body.appendChild(link);
-    link.click();  // yahan js khud click karege us a tag pr jo DOM main bana hai
-    document.body.removeChild(link);
+    const downloadUrl = resume.resumeUrl.replace(
+      "/upload/",
+      "/upload/fl_attachment/"
+    );
+
+    window.open(
+      downloadUrl,
+      "_blank"
+    );
   }
 
   const handleDeleteResume = async () => {
@@ -45,6 +49,21 @@ function ResumeCard({ resume, setResume }) {
       if (response?.success) {
         setResume(null);
       }
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
+  const handleReplaceResume = () => {
+    setIsReplacing(true);
+  }
+
+  // analyze resume
+  const handleAnalyzeResume = async () => {
+    console.log("Analyze button click");
+    try {
+      const response = await analyzeResume();
+      console.log("Analyze resume result: ", response);
     } catch (error) {
       console.log(error);
     }
@@ -98,7 +117,9 @@ function ResumeCard({ resume, setResume }) {
             </div>
             {/* buttons section */}
             <div className='btns-container'>
-              <div className='analyze-resume-btn'>
+              <div
+                onClick={handleAnalyzeResume}
+                className='analyze-resume-btn'>
                 <ChartGantt className='chart-icon' />
                 Analyze Resume
               </div>
@@ -114,7 +135,9 @@ function ResumeCard({ resume, setResume }) {
                 <Download className='download-icon' />
                 Download
               </div>
-              <div className='replace-btn'>
+              <div
+                onClick={handleReplaceResume}
+                className='replace-btn'>
                 <RefreshCcw className='replace-icon' />
                 Replace
               </div>

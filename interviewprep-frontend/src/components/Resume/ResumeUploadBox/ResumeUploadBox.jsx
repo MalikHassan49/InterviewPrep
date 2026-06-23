@@ -3,11 +3,10 @@ import Header from '../../Dashboard/Header/Header'
 import Sidebar from '../../Dashboard/Sidebar/Sidebar'
 import { Share } from 'lucide-react'
 import { useState } from 'react'
-import { uploadResume } from '../../../services/resume.service'
-import { useNavigate } from 'react-router-dom'
+import { replaceResume, uploadResume } from '../../../services/resume.service'
 
 
-function ResumeUploadBox({ setResume }) {
+function ResumeUploadBox({ setResume, setIsReplacing, isReplacing = false }) {
   const [selectedFile, setSelectedFile] = useState(null);
   const [error, setError] = useState("");
   const [isDragging, setIsDragging] = useState(false);
@@ -67,8 +66,10 @@ function ResumeUploadBox({ setResume }) {
     }
   }
 
-  const handleUploadResume = async () => {
+  const handleSubmitResume = async () => {
+    console.log("Button clicked");
     console.log("Selected File: ", selectedFile);
+    console.log("isReplacing: ", isReplacing);
     setLoading(true);
     if (!selectedFile) return;
 
@@ -79,11 +80,23 @@ function ResumeUploadBox({ setResume }) {
         "resume",
         selectedFile
       );
+      let response;
 
-      const response = await uploadResume(formData);
-      console.log(response);
-      if (response?.success) {
-        setResume(response.data);
+      if (isReplacing) {
+        response = await replaceResume(formData);
+        console.log("Replace Resume Result: ", response);
+        if (response?.success) {
+          setResume(response.data);
+          setIsReplacing(false);
+        }
+      }
+      else {
+        console.log("Calling upload API");
+        response = await uploadResume(formData);
+        console.log("Upload Resume Result: ", response);
+        if (response?.success) {
+          setResume(response.data);
+        }
       }
     } catch (error) {
       console.log(error);
@@ -147,9 +160,15 @@ function ResumeUploadBox({ setResume }) {
               </div>
               <div className='upload-btn-container'>
                 <button disabled={!selectedFile || loading}
-                  onClick={handleUploadResume}
+                  onClick={handleSubmitResume}
                 >
-                  {loading ? "Uploading..." : "Upload Resume"}
+                  {
+                    loading
+                      ? "processing..."
+                      : isReplacing
+                        ? "Replace Resume"
+                        : "Upload Resume"
+                  }
                 </button>
               </div>
             </div>

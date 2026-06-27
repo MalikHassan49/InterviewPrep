@@ -1,10 +1,10 @@
+import { Analysis } from "../models/analysis.model.js";
 import { Resume } from "../models/resume.model.js";
-import { analyzeResumeWithGemini } from "../services/gemini.service.js";
-import { extractTextFromPDF } from "../services/pdf.service.js";
+import { generateAnalysis } from "../services/analysis.service.js";
 import { ApiError } from "../utils/ApiError.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
 import { asyncHandler } from "../utils/asyncHandler.js"
-
+import { generateAnalysisPDF } from "../services/pdfReport.service.js";
 
 const analyzeResume = asyncHandler(async (req, res) => {
   console.log("Analyze resume API HIT!");
@@ -18,32 +18,151 @@ const analyzeResume = asyncHandler(async (req, res) => {
     throw new ApiError(404, "Resume not found");
   }
 
-  const resumeText = await extractTextFromPDF(resume.resumeUrl);
+  // existing analysis
+  const existingAnalysis = await Analysis.findOne({
+    owner: userId,
+    resumeId: resume._id
+  });
 
-  if (!resumeText) {
-    throw new ApiError(500, "Failed to extract text");
+  if (existingAnalysis) {
+    return res
+      .status(200)
+      .json(
+        new ApiResponse(
+          200,
+          existingAnalysis,
+          "Analysis fetched sucessfully"
+        )
+      );
   }
 
-  const geminiResponse = await analyzeResumeWithGemini(resumeText);
+  const parsedData = await generateAnalysis(resume);
 
-  console.log("Gemini Response: ", geminiResponse);
-
-  const parsedData = JSON.parse(geminiResponse);
-  console.log("Parsed Data: ", parsedData);
-
-  console.log("Resume Text: ", resumeText);
+  // save in db
+  const analysis = await Analysis.create({
+    owner: userId,
+    resumeId: resume._id,
+    atsScore: parsedData.atsScore,
+    KeywordMatchPercentage: parsedData.keywordMatch,
+    strengths: parsedData.strengths,
+    areasToImprove: parsedData.areasToImprove,
+    missingKeywords: parsedData.missingKeywords,
+    recommendations: parsedData.recommendations
+  });
   return res
     .status(200)
     .json(
       new ApiResponse(
         200,
-        {
-          text: resumeText
-        },
-        "Resume Text extracted successfully"
+        analysis,
+        "Resume analysis generated successfully"
       )
     )
 }
 )
 
-export { analyzeResume }
+const getAnalysis = asyncHandler(async (req, res) => {
+  const userId = req.user?._id;
+
+  const analysis = await Analysis.findOne({
+    owner: userId
+  });
+
+  if (!analysis) {
+    throw new ApiError(404, "Analysis not found!");
+  }
+
+  return res
+    .status(200)
+    .json(
+      new ApiResponse(
+        200,
+        analysis,
+        "Resume analysis fetched successfully"
+      )
+    )
+});
+
+const reAnalyzeResume = async (req, res) => {
+  console.log("Reanalyze Resume HIT!");
+  const userId = req.user?._id;
+
+  const resume = await Resume.findOne({
+    owner: userId
+  });
+
+  const analysisData = await generateAnalysis(resume);
+
+  const updatedAnalysis = await Analysis.findOneAndUpdate(
+    {
+      owner: userId,
+      resumeId: resume._id
+    },
+    {
+      $set: {
+        atsScore: analysisData.atsScore,
+        KeywordMatchPercentage: analysisData.keywordMatch,
+        strengths: analysisData.strengths,
+        areasToImprove: analysisData.areasToImprove,
+        missingKeywords: analysisData.missingKeywords,
+        recommendations: analysisData.recommendations,
+        analyzedAt: new Date()
+      },
+      $inc: {
+        analysisVersion: 1,
+      }
+
+    },
+    {
+      returnDocument: "after"
+    }
+  );
+
+  if (!updatedAnalysis) {
+    throw new ApiError(404, "Analysis not found");
+  }
+
+  return res
+    .status(200)
+    .json(
+      new ApiResponse(
+        200,
+        updatedAnalysis,
+        "Resume re-analyzed successfully"
+      )
+    )
+}
+
+
+const exportAnalysisPDF = async (req, res) => {
+  const userId = req.user?._id;
+
+  const resume = await Resume.findOne(
+    {
+      owner: userId
+    }
+  );
+
+  if (!resume) {
+    throw new ApiError(404, "Resume not found!");
+  }
+
+  const analysis = await Analysis.findOne({
+    owner: userId,
+    resumeId: resume._id
+  });
+
+  if (!analysis) {
+    throw new ApiError(404, "Analysis not found");
+  }
+
+  const pdfBuffer = await generateAnalysisPDF(resume, analysis);
+
+  res.setHeader("Content-Type", "application/pdf");
+  res.setHeader("Content-Disposition",
+    `attachment; filename="${resume.originalName}-analysis.pdf"`
+  );
+  return res.send(pdfBuffer);
+}
+
+export { analyzeResume, getAnalysis, reAnalyzeResume, exportAnalysisPDF }

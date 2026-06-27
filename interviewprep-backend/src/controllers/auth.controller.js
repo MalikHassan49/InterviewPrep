@@ -1,4 +1,5 @@
 import jwt from "jsonwebtoken";
+import { env } from "../config/env.js";
 import { User } from "../models/user.model.js";
 import { ApiError } from "../utils/ApiError.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
@@ -122,6 +123,7 @@ const getCurrentUser = asyncHandler(async (req, res) => {
 });
 
 const generateAccessRefreshToken = asyncHandler(async (req, res) => {
+  console.log("Refresh Token endpoint hit");
   const incomingRefreshToken = req.cookies?.refreshToken || "";
 
   if (!incomingRefreshToken) {
@@ -163,5 +165,6 @@ export {
   registerUser,
   loginUser,
   logoutUser,
-  getCurrentUser
+  getCurrentUser,
+  generateAccessRefreshToken
 }

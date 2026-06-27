@@ -11,6 +11,7 @@ import Loader from './components/Loader/Loader'
 import ResumeUploadBox from './components/Resume/ResumeUploadBox/ResumeUploadBox'
 import ResumeCard from './components/Resume/ResumeCard/ResumeCard'
 import UploadResume from './pages/UploadResume/UploadResume'
+import ResumeAnalysis from './pages/ResumeAnalysis/ResumeAnalysis'
 
 function App() {
   const { user, loading } = useAuth();
@@ -55,6 +56,13 @@ function App() {
             <UploadResume />
           </ProtectedRoute>
         }
+      />
+      <Route path='/resume-analysis'
+      element={
+        <ProtectedRoute>
+          <ResumeAnalysis />
+        </ProtectedRoute>
+      }
       />
     </Routes>
   )

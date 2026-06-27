@@ -21,6 +21,10 @@ const resumeSchema = mongoose.Schema({
   fileSize: {
     type: Number,
     required: true
+  },
+  mimeType: {
+    type: String,
+    required: true
   }
 }, { timestamps: true });
 

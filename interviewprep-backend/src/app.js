@@ -21,6 +21,6 @@ import analysisRouter from "./routes/analysis.routes.js";
 // declare routes
 app.use("/api/v1/auth", userRouter);
 app.use("/api/v1/resumes", resumeRouter);
-app.use("/api/v1/resumes", analysisRouter);
+app.use("/api/v1/analysis", analysisRouter);
 
 export { app }

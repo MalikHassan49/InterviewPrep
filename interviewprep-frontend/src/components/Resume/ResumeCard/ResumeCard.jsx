@@ -1,13 +1,17 @@
 import './ResumeCard.css'
 import Header from "../../Dashboard/Header/Header"
 import Sidebar from "../../Dashboard/Sidebar/Sidebar"
-import { CircleCheckBig } from 'lucide-react';
-import { File, Info, Download, Eye, RefreshCcw, Trash2, ChartGantt } from 'lucide-react';
-import { analyzeResume, deleteResume } from '../../../services/resume.service';
+import { CircleCheckBig, Clock3 } from 'lucide-react';
+import { File, Info, Download, Eye, RefreshCcw, Trash2, ChartGantt, ChevronRight } from 'lucide-react';
+import { deleteResume } from '../../../services/resume.service';
+import { analyzeResume } from '../../../services/analysis.service';
+import AnalysisLoadingCard from '../../AnalysisLoadingCard/AnalysisLoadingCard';
+import { useNavigate } from 'react-router-dom';
 
 
-function ResumeCard({ resume, setResume, setIsReplacing }) {
+function ResumeCard({ resume, setResume, setIsReplacing, setIsAnalyzing, isAnalyzing, analysis, setAnalysis }) {
 
+  const navigate = useNavigate();
   console.log("Resume", resume);
 
   const handleViewResume = () => {
@@ -62,10 +66,16 @@ function ResumeCard({ resume, setResume, setIsReplacing }) {
   const handleAnalyzeResume = async () => {
     console.log("Analyze button click");
     try {
+      setIsAnalyzing(true);
       const response = await analyzeResume();
       console.log("Analyze resume result: ", response);
+      if (response?.success) {
+        setAnalysis(response.data);
+      }
     } catch (error) {
       console.log(error);
+    } finally {
+      setIsAnalyzing(false);
     }
   }
 
@@ -84,8 +94,24 @@ function ResumeCard({ resume, setResume, setIsReplacing }) {
             <div className='user-resume-container'>
               <p>Your Resume</p>
               <div className='circle-check-container'>
-                <CircleCheckBig className='circle-check' />
-                Uploaded
+                {
+                  isAnalyzing ? (
+                    <>
+                      <Clock3 className="spinning-clock" />
+                      <p className='analyzing-text'>Analyzing...</p>
+                    </>
+                  ) : analysis ? (
+                    <>
+                      <CircleCheckBig className='circle-check' />
+                      Analyzed
+                    </>
+                  ) : (
+                    <>
+                      <CircleCheckBig className='circle-check' />
+                      Uploaded
+                    </>
+                  )
+                }
               </div>
             </div>
             <div className='resume-credentials'>
@@ -102,27 +128,71 @@ function ResumeCard({ resume, setResume, setIsReplacing }) {
               </div>
             </div>
             {/* second resume credentials container */}
-            <div className='resume-credentials'>
-              <div className='resume-icon-container'>
-                <Info className='info-icon' />
-              </div>
-              <div className='resume-data-container'>
-                <div className='resume-name'>
-                  <p>ATS Analysis Pending</p>
+            {
+              isAnalyzing ? (
+                <AnalysisLoadingCard />
+              ) : analysis ? (
+                <div className='resume-credentials'>
+                  <div className='resume-icon-container'>
+                    <ChartGantt className='new-chart-icon' />
+                  </div>
+                  <div className='resume-data-container'>
+                    <div className='resume-name'>
+                      <p>Resume Analyzed</p>
+                    </div>
+
+                    <div className='resume-size-date'>
+                      <p>
+                        ATS Score:
+                        {analysis.atsScore}/100
+                      </p>
+                    </div>
+                  </div>
+
+                  <div style={{
+                    marginLeft: "auto",
+                    fontWeight: "bold",
+                    color: "#14b8a6"
+                  }}>
+                    {analysis.atsScore}/100
+                  </div>
                 </div>
-                <div className='resume-size-date'>
-                  <p>Run analysis to get your ATS score</p>
+              ) : (
+                <div className='resume-credentials'>
+                  <div className='resume-icon-container'>
+                    <Info className='info-icon' />
+                  </div>
+                  <div className='resume-data-container'>
+                    <div className='resume-name'>
+                      <p>ATS Analysis Pending</p>
+                    </div>
+                    <div className='resume-size-date'>
+                      <p>Run analysis to get your ATS score</p>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
+              )
+            }
+
             {/* buttons section */}
             <div className='btns-container'>
-              <div
-                onClick={handleAnalyzeResume}
-                className='analyze-resume-btn'>
-                <ChartGantt className='chart-icon' />
-                Analyze Resume
-              </div>
+              {
+                analysis ? (
+                  <div
+                    className='new-analyze-resume-btn'
+                    onClick={() => navigate("/resume-analysis")}>
+                    <ChevronRight className='chevron-right-icon' />
+                    <p className='view-analysis-btn'>View Analysis</p>
+                  </div>
+                ) : (
+                  <div
+                    onClick={handleAnalyzeResume}
+                    className='analyze-resume-btn'>
+                    <ChartGantt className='chart-icon' />
+                    Analyze Resume
+                  </div>
+                )
+              }
               <div className='view-btn'
                 onClick={handleViewResume}
               >

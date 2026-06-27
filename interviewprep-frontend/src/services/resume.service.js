@@ -34,11 +34,3 @@ export const replaceResume = async (formData) => {
   );
   return response.data;
 }
-
-// analyze resume
-export const analyzeResume = async () => {
-  const response = await axiosInstance.post(
-    "/api/v1/resumes/analyze-resume"
-  );
-  return response.data;
-}

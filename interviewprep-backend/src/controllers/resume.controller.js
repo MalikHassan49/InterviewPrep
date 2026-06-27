@@ -35,7 +35,8 @@ const uploadResume = asyncHandler(async (req, res) => {
     resumeUrl: response.secure_url,
     publicId: response.public_id,
     originalName,
-    fileSize
+    fileSize,
+    mimeType: req.file.mimetype
   });
 
   return res
@@ -139,6 +140,7 @@ const replaceResume = asyncHandler(async (req, res) => {
   oldResume.publicId = uploadedFile.public_id;
   oldResume.originalName = req.file?.originalname;
   oldResume.fileSize = req.file?.size;
+  oldResume.mimeType = req.file?.mimetype;
 
   const updatedResume = await oldResume.save();
 

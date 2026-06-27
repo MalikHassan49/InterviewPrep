@@ -4,12 +4,12 @@ const analysisSchema = mongoose.Schema({
   owner: {
     type: Schema.Types.ObjectId,
     ref: "User",
-    required: true,
-    unique: true
+    required: true
   },
-  resume: {
+  resumeId: {
     type: Schema.Types.ObjectId,
     ref: "Resume",
+    unique: true,
     required: true
   },
   atsScore: {
@@ -25,7 +25,7 @@ const analysisSchema = mongoose.Schema({
       type: String
     }
   ],
-  improvements: [
+  areasToImprove: [
     {
       type: String
     }

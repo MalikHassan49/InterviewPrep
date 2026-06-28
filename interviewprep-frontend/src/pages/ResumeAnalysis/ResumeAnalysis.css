@@ -96,6 +96,10 @@
   animation: spin 1s linear infinite;
 }
 
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
 .resume-analysis-credentials-container {
   margin-top: 30px;
   display: flex;

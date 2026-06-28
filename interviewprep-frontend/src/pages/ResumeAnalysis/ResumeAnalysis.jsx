@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import Header from '../../components/Dashboard/Header/Header';
 import Sidebar from '../../components/Dashboard/Sidebar/Sidebar';
-import { reAnalyzeResume } from '../../services/analysis.service';
+import { exportAnalysisPDF, reAnalyzeResume } from '../../services/analysis.service';
 import { getMatchStatus } from '../../utils/atsStatus';
 import './ResumeAnalysis.css';
 import Loader from "../../components/Loader/Loader";
-import { FileText, Calendar, RefreshCw, Download, CircleCheckBig, Info, Dot, CircleX, Tag, Plus, TrendingUp } from 'lucide-react';
+import { FileText, Calendar, RefreshCw, Download, CircleCheckBig, Info, Dot, CircleX, Tag, Plus, TrendingUp, Loader2 } from 'lucide-react';
 import { getResume } from '../../services/resume.service';
 import { getAnalysis } from '../../services/analysis.service';
 import toast from 'react-hot-toast';
@@ -16,7 +16,7 @@ function ResumeAnalysis() {
   const [resume, setResume] = useState(null);
   const [analysis, setAnalysis] = useState(null);
   const [loading, setLoading] = useState(true);
-
+  const [isDownloading, setIsDownloading] = useState(false);
 
   const fetchResumeAndAnalysis = async () => {
     try {
@@ -83,6 +83,25 @@ function ResumeAnalysis() {
 
   }
 
+  const handleExportPDF = async () => {
+    try {
+      setIsDownloading(true);
+      const pdfBlob = await exportAnalysisPDF();
+      const pdfUrl = URL.createObjectURL(pdfBlob);
+      const link = document.createElement("a");
+      link.href = pdfUrl;
+      link.download = "resume-analysis.pdf";
+      link.click();
+      URL.revokeObjectURL(pdfUrl);
+      toast.success("PDF downloaded successfully");
+    } catch (error) {
+      console.log(error);
+      toast.error("Failed to download PDF");
+    } finally {
+      setIsDownloading(false);
+    }
+  }
+
   return (
     <div className='resume-analysis-container'>
       <Sidebar />
@@ -114,9 +133,22 @@ function ResumeAnalysis() {
                   isReAnalyzing ? "Analyzing..." : "Re-analyze"
                 }
               </button>
-              <button className='export-pdf-button'>
-                <Download className='resume-analysis-download-icon' />
-                Export PDF
+              <button
+                onClick={handleExportPDF}
+                className='export-pdf-button'>
+                {
+                  isDownloading ? (
+                    <>
+                      <Loader2 className='animate-spin' />
+                      <p>Downloading...</p>
+                    </>
+                  ) : (
+                    <>
+                      <Download className='resume-analysis-download-icon' />
+                      <p>Export PDF</p>
+                    </>
+                  )
+                }
               </button>
             </div>
           </div>

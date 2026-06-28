@@ -23,3 +23,13 @@ export const reAnalyzeResume = async () => {
   );
   return response.data;
 }
+
+// export analysis pdf
+export const exportAnalysisPDF = async () => {
+  const response = await axiosInstance.get(
+    "/api/v1/analysis/export-pdf", {
+      responseType: "blob"
+    }
+  );
+  return response.data;
+}

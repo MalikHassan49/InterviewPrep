@@ -5,13 +5,13 @@ import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { logoutUser } from '../../../services/auth.service';
 import { useAuth } from '../../../hooks/useAuth';
-
+import { useLocation } from "react-router-dom"
 
 
 function Sidebar() {
   const { setUser } = useAuth();
-  const [activeMenu, setActiveMenu] = useState("dashboard");
   const navigate = useNavigate();
+  const location = useLocation();
 
   const handleLogout = async () => {
     try {
@@ -39,80 +39,79 @@ function Sidebar() {
         </div>
         <div className='navigation-container'>
           <h5>NAVIGATION</h5>
-          <div className={`dashboard-navigation-container ${activeMenu === "dashboard"
+          <div className={`dashboard-navigation-container ${location.pathname === "/dashboard"
             ? "active"
             : ""
             }
             `}
             onClick={() => {
-              setActiveMenu("dashboard")
+              navigate("/dashboard");
             }}
           >
             <LayoutDashboard className='dashboard-icon' size={16} />
             <p>Dashboard</p>
           </div>
-          <div className={`upload-resume-navigation-container ${activeMenu === "upload-resume"
+          <div className={`upload-resume-navigation-container ${location.pathname === "/upload-resume"
             ? "active"
             : ""
             }`}
             onClick={() => {
-              setActiveMenu("upload-resume")
               navigate("/upload-resume")
             }}
           >
             <Upload className='upload-icon' size={16} />
             <p>Upload Resume</p>
           </div>
-          <div className={`filetext-navigation-container ${activeMenu === "filetext"
+          <div className={`filetext-navigation-container ${location.pathname === "/filetext"
             ? "active"
             : ""
             }`}
             onClick={() => {
-              setActiveMenu("filetext")
+              navigate("/resume-analysis");
             }}
           >
             <FileText className='filetext-icon' size={15} />
             <p>Resume Analysis</p>
           </div>
-          <div className={`messagesquare-navigation-container ${activeMenu === "message-square"
+          <div className={`messagesquare-navigation-container ${location.pathname === "/message-square"
             ? "active"
             : ""
             }`}
             onClick={() => {
-              setActiveMenu("message-square")
+              navigate("");
             }}
           >
             <MessageSquare className='message-square-icon' size={15} />
             <p>Questions</p>
           </div>
-          <div className={`mock-interview-navigation-container ${activeMenu === "mock-interview"
+          <div className={`mock-interview-navigation-container ${location.pathname === "/mock-interview"
             ? "active"
             : ""
             }`}
             onClick={() => {
-              setActiveMenu("mock-interview")
+              navigate("");
             }}
           >
             <Video className='mock-interview-icon' size={15} />
             <p>Mock Interview</p>
           </div>
-          <div className={`chart-column-navigation-container ${activeMenu === "chart-column"
+          <div className={`chart-column-navigation-container ${location.pathname === "/chart-column"
             ? "active"
             : ""
             }`}
             onClick={() => {
-              setActiveMenu("chart-column")
+              navigate("");
             }}
           >
             <ChartColumn className='chart-column-icon' size={15} />
             <p>Feedback</p>
           </div>
-          <div className={`user-profile-navigation-container ${activeMenu === "user-profile"
+          <div className={`user-profile-navigation-container ${location.pathname === "/user-profile"
             ? "active"
             : ""
             }`}
             onClick={() => {
-              setActiveMenu("user-profile")
+              navigate("");
             }}
           >
             <User className='user-profile-icon' size={15} />

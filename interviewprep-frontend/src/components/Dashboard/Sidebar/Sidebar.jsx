@@ -51,6 +51,7 @@ function Sidebar() {
             <LayoutDashboard className='dashboard-icon' size={16} />
             <p>Dashboard</p>
           </div>
+
           <div className={`upload-resume-navigation-container ${location.pathname === "/upload-resume"
             ? "active"
             : ""
@@ -62,7 +63,8 @@ function Sidebar() {
             <Upload className='upload-icon' size={16} />
             <p>Upload Resume</p>
           </div>
-          <div className={`filetext-navigation-container ${location.pathname === "/filetext"
+
+          <div className={`filetext-navigation-container ${location.pathname === "/resume-analysis"
             ? "active"
             : ""
             }`}
@@ -73,17 +75,18 @@ function Sidebar() {
             <FileText className='filetext-icon' size={15} />
             <p>Resume Analysis</p>
           </div>
-          <div className={`messagesquare-navigation-container ${location.pathname === "/message-square"
+          <div className={`messagesquare-navigation-container ${location.pathname === "/questions-page"
             ? "active"
             : ""
             }`}
             onClick={() => {
-              navigate("");
+              navigate("/questions-page");
             }}
           >
             <MessageSquare className='message-square-icon' size={15} />
             <p>Questions</p>
           </div>
+
           <div className={`mock-interview-navigation-container ${location.pathname === "/mock-interview"
             ? "active"
             : ""
@@ -95,6 +98,7 @@ function Sidebar() {
             <Video className='mock-interview-icon' size={15} />
             <p>Mock Interview</p>
           </div>
+
           <div className={`chart-column-navigation-container ${location.pathname === "/chart-column"
             ? "active"
             : ""
@@ -106,6 +110,7 @@ function Sidebar() {
             <ChartColumn className='chart-column-icon' size={15} />
             <p>Feedback</p>
           </div>
+          
           <div className={`user-profile-navigation-container ${location.pathname === "/user-profile"
             ? "active"
             : ""

@@ -5,6 +5,8 @@ import { ApiError } from "../utils/ApiError.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
 import { asyncHandler } from "../utils/asyncHandler.js"
 import { generateAnalysisPDF } from "../services/pdfReport.service.js";
+import { generateInterviewQuestions } from "../services/gemini.service.js";
+import { InterviewQuestion } from "../models/interviewQuestion.model.js";
 
 const analyzeResume = asyncHandler(async (req, res) => {
   console.log("Analyze resume API HIT!");
@@ -165,4 +167,57 @@ const exportAnalysisPDF = async (req, res) => {
   return res.send(pdfBuffer);
 }
 
-export { analyzeResume, getAnalysis, reAnalyzeResume, exportAnalysisPDF }
+const generateQuestions = asyncHandler(async (req, res) => {
+  console.log("Generate Questions API HIT!");
+  const userId = req.user?._id;
+
+  const analysis = await Analysis.findOne({
+    owner: userId
+  });
+
+  if (!analysis) {
+    throw new ApiError(404, "Analysis not found");
+  }
+
+  const existingQuestions = await InterviewQuestion.findOne(
+    {
+      owner: userId
+    }
+  );
+
+  if (existingQuestions && existingQuestions.interviewQuestionVersion === analysis.analysisVersion) {
+    return res
+      .status(200)
+      .json(
+        new ApiResponse(
+          200,
+          existingQuestions,
+          "Questions fetched successfully"
+        )
+      )
+  };
+
+  const questions = await generateInterviewQuestions(analysis);
+
+  await InterviewQuestion.findOneAndUpdate({
+    owner: userId
+  }, {
+    questions,
+    interviewQuestionVersion: analysis.analysisVersion
+  }, {
+    upsert: true,
+    returnDocument: "after"
+  });
+
+  return res
+    .status(200)
+    .json(
+      new ApiResponse(
+        200,
+        InterviewQuestion,
+        "Questions generated successfully"
+      )
+    )
+});
+
+export { analyzeResume, getAnalysis, reAnalyzeResume, exportAnalysisPDF, generateQuestions }

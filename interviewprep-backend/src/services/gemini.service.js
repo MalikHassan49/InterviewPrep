@@ -1,5 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 import { env } from "../config/env.js";
+import { cleanAIJSON } from "../utils/aiResponseCleaner.js";
+import { interviewQuestionsSchema } from "../validators/interviewQuestion.validator.js";
 
 const ai = new GoogleGenAI({
   apiKey: env.GEMINI_API_KEY
@@ -30,7 +32,7 @@ const analyzeResumeWithGemini = async (resumeText) => {
     "atsScore": 0,
     "keywordMatch": 0,
     "missingKeywordsCount": 0,
-    "strengths" : 0,
+    "strengths" : [],
     "areasToImprove": [],
     "missingKeywords": [],
     "recommendations": []
@@ -56,4 +58,60 @@ const analyzeResumeWithGemini = async (resumeText) => {
   return response.text;
 };
 
-export { analyzeResumeWithGemini }
+
+const generateInterviewQuestions = async (analysis) => {
+  const prompt = `
+  You are an expert technical interviewer.
+  Based on the following resume analysis.
+
+  ATS Score:
+  ${analysis.atsScore}
+
+  Strengths:
+  ${analysis.strengths.join(", ")}
+
+  Areas to Improve: 
+  ${analysis.areasToImprove.join(", ")}
+
+  Generate exactly 10 interview questions.
+
+  Requirements:
+  - 7 Technical Questions
+  - 3 Behavioral Questions
+
+  Difficulty Distribution:
+  - 3 Easy
+  - 4 Medium
+  - 3 Hard
+
+  Return ONLY valid JSON.
+
+  [
+    {
+      "question" : "What is react hooks?",
+      "category" : "Technical",
+      "difficulty" : "Medium"
+    }
+  ]
+
+  Do not include markdown.
+  Do not include code fences.
+  Do not include explanation.
+  RETURN JSON only.
+  `
+
+  const response = await ai.models.generateContent({
+    model: "gemini-2.5-flash",
+    contents: prompt
+  });
+
+  const rawString = response.text;
+
+  const cleanResponse = cleanAIJSON(rawString);
+  const parsedQuestions = JSON.parse(cleanResponse);
+  const validatedQuestions = interviewQuestionsSchema.parse(parsedQuestions);
+
+  return validatedQuestions;
+};
+
+export { analyzeResumeWithGemini, generateInterviewQuestions }

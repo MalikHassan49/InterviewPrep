@@ -12,6 +12,7 @@ import ResumeUploadBox from './components/Resume/ResumeUploadBox/ResumeUploadBox
 import ResumeCard from './components/Resume/ResumeCard/ResumeCard'
 import UploadResume from './pages/UploadResume/UploadResume'
 import ResumeAnalysis from './pages/ResumeAnalysis/ResumeAnalysis'
+import QuestionsPage from './pages/QuestionsPage/QuestionsPage'
 
 function App() {
   const { user, loading } = useAuth();
@@ -64,6 +65,10 @@ function App() {
         </ProtectedRoute>
       }
       />
+
+      <Route path='/questions-page' element={
+        <QuestionsPage />
+      } />
     </Routes>
   )
 }

@@ -33,3 +33,12 @@ export const exportAnalysisPDF = async () => {
   );
   return response.data;
 }
+
+// get questions
+
+export const getQuestions = async () => {
+  const response = await axiosInstance.get(
+    "/api/v1/analysis/questions"
+  );
+  return response.data;
+}

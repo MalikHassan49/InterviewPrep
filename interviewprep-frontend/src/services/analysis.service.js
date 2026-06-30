@@ -42,3 +42,10 @@ export const getQuestions = async () => {
   );
   return response.data;
 }
+
+export const regenerateQuestions = async () => {
+  const response = await axiosInstance.post(
+    "/api/v1/analysis/regenerate-questions"
+  );
+  return response.data;
+}

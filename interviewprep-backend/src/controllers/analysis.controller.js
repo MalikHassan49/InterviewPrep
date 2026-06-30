@@ -220,4 +220,43 @@ const generateQuestions = asyncHandler(async (req, res) => {
     )
 });
 
-export { analyzeResume, getAnalysis, reAnalyzeResume, exportAnalysisPDF, generateQuestions }
+const regenerateQuestions = asyncHandler(async (req, res) => {
+  console.log("Regenerate questions API HIT!");
+  const userId = req.user?._id;
+
+  const analysis = await Analysis.findOne({
+    owner: userId
+  });
+
+  if (!analysis) {
+    throw new ApiError(404, "Analysis not found");
+  }
+
+  const questions = await generateInterviewQuestions(analysis);
+
+  const updatedQuestions = await InterviewQuestion.findOneAndUpdate({
+    owner: userId
+  },
+    {
+      questions,
+      interviewQuestionVersion: analysis.analysisVersion
+    },
+    {
+      returnDocument: "after"
+    }
+  );
+
+  return res
+    .status(200)
+    .json(
+      new ApiResponse(
+        200,
+        updatedQuestions,
+        "Questions regerated successfully"
+      )
+    )
+
+});
+
+
+export { analyzeResume, getAnalysis, reAnalyzeResume, exportAnalysisPDF, generateQuestions, regenerateQuestions }

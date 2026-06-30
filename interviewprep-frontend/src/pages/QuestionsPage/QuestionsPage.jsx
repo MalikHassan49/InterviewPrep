@@ -1,10 +1,11 @@
 import Header from "../../components/Dashboard/Header/Header"
 import Sidebar from "../../components/Dashboard/Sidebar/Sidebar"
 import './QuestionsPage.css'
-import { getQuestions } from "../../services/analysis.service";
+import { getQuestions, regenerateQuestions } from "../../services/analysis.service";
 import { RefreshCw, ArrowRight, Search } from 'lucide-react';
 import { useEffect, useState } from "react";
 import Loader from "../../components/Loader/Loader";
+import toast from "react-hot-toast";
 
 function QuestionsPage() {
   const [questions, setQuestions] = useState([]);
@@ -12,6 +13,7 @@ function QuestionsPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedDifficulty, setSelectedDifficulty] = useState("All");
+  const [isRegerating, setIsRegerating] = useState(false);
 
   const fetchQuestions = async () => {
     try {
@@ -57,6 +59,24 @@ function QuestionsPage() {
   console.log("Filtered Questions: ", filteredQuestions);
   console.log(typeof filteredQuestions);
 
+    const handleRegenerateQuestions = async () => {
+      try {
+        setIsRegerating(true);
+        const response = await regenerateQuestions();
+        setQuestions(response.data.questions);
+        toast.success("Questions regerated successfully");
+      } catch (error) {
+        console.log("Regenerate Error: ", error);
+        console.log("Response: ", error?.response);
+        console.log("Data: ", error?.response?.data);
+        toast.error("Please try again");
+        console.log(error);
+      } finally {
+        setIsRegerating(false);
+      }
+    }
+
+
   return (
     <div className="questions-container">
       <Sidebar />
@@ -70,9 +90,23 @@ function QuestionsPage() {
             </div>
             <div className="questions-right-heading-container">
               <div className="questions-container-btns-container">
-                <button className="refreshCw-button">
-                  <RefreshCw className="questions-container-refresh-cw-icon" />
-                  Regenerate</button>
+                <button
+                onClick={handleRegenerateQuestions}
+                disabled={isRegerating}
+                className="refreshCw-button">
+                  <RefreshCw 
+                  className={
+                    isRegerating 
+                    ? "rotate-icon"
+                    : "questions-container-refresh-cw-icon"
+                  } />
+                  {
+                    isRegerating 
+                    ? "Regenerating..."
+                    : "Regenerate" 
+
+                  }
+                  </button>
                 <button className="questions-container-start-interview-btn">
                   Start Interview
                   <ArrowRight className="moveright-btn" />

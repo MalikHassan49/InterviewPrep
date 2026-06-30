@@ -309,3 +309,16 @@
   background-color: #4361ee;
   border-radius: 10px;
 }
+
+.rotate-icon {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(0deg);
+  }
+  from {
+    transform: rotate(360deg);
+  }
+}

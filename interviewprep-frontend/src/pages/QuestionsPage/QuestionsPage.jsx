@@ -6,6 +6,8 @@ import { RefreshCw, ArrowRight, Search } from 'lucide-react';
 import { useEffect, useState } from "react";
 import Loader from "../../components/Loader/Loader";
 import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
+import { startMockInterview } from "../../services/interview.service";
 
 function QuestionsPage() {
   const [questions, setQuestions] = useState([]);
@@ -14,6 +16,7 @@ function QuestionsPage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedDifficulty, setSelectedDifficulty] = useState("All");
   const [isRegerating, setIsRegerating] = useState(false);
+  const navigate = useNavigate();
 
   const fetchQuestions = async () => {
     try {
@@ -59,23 +62,32 @@ function QuestionsPage() {
   console.log("Filtered Questions: ", filteredQuestions);
   console.log(typeof filteredQuestions);
 
-    const handleRegenerateQuestions = async () => {
-      try {
-        setIsRegerating(true);
-        const response = await regenerateQuestions();
-        setQuestions(response.data.questions);
-        toast.success("Questions regerated successfully");
-      } catch (error) {
-        console.log("Regenerate Error: ", error);
-        console.log("Response: ", error?.response);
-        console.log("Data: ", error?.response?.data);
-        toast.error("Please try again");
-        console.log(error);
-      } finally {
-        setIsRegerating(false);
-      }
+  const handleRegenerateQuestions = async () => {
+    try {
+      setIsRegerating(true);
+      const response = await regenerateQuestions();
+      setQuestions(response.data.questions);
+      toast.success("Questions regerated successfully");
+    } catch (error) {
+      console.log("Regenerate Error: ", error);
+      console.log("Response: ", error?.response);
+      console.log("Data: ", error?.response?.data);
+      toast.error("Please try again");
+      console.log(error);
+    } finally {
+      setIsRegerating(false);
     }
+  }
 
+  const handleMockInterview = async () => {
+    try {
+      const response = await startMockInterview();
+      console.log(response);
+      navigate(`/mock-interview/${response?.data?._id}`);
+    } catch (error) {
+      console.log(error);
+    }
+  }
 
   return (
     <div className="questions-container">
@@ -91,23 +103,25 @@ function QuestionsPage() {
             <div className="questions-right-heading-container">
               <div className="questions-container-btns-container">
                 <button
-                onClick={handleRegenerateQuestions}
-                disabled={isRegerating}
-                className="refreshCw-button">
-                  <RefreshCw 
-                  className={
-                    isRegerating 
-                    ? "rotate-icon"
-                    : "questions-container-refresh-cw-icon"
-                  } />
+                  onClick={handleRegenerateQuestions}
+                  disabled={isRegerating}
+                  className="refreshCw-button">
+                  <RefreshCw
+                    className={
+                      isRegerating
+                        ? "rotate-icon"
+                        : "questions-container-refresh-cw-icon"
+                    } />
                   {
-                    isRegerating 
-                    ? "Regenerating..."
-                    : "Regenerate" 
+                    isRegerating
+                      ? "Regenerating..."
+                      : "Regenerate"
 
                   }
-                  </button>
-                <button className="questions-container-start-interview-btn">
+                </button>
+                <button
+                  onClick={handleMockInterview}
+                  className="questions-container-start-interview-btn">
                   Start Interview
                   <ArrowRight className="moveright-btn" />
                 </button>
@@ -243,7 +257,9 @@ function QuestionsPage() {
               <p>Start your mock interview and receive AI-powered feedback on every answer.</p>
             </div>
             <div className="interview-practice-btn-container">
-              <button>Start Mock Interview</button>
+              <button
+                onClick={handleMockInterview}
+              >Start Mock Interview</button>
             </div>
           </div>
         </section>

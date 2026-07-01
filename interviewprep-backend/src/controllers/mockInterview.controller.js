@@ -92,8 +92,11 @@ const getInterviewDetails = asyncHandler(async (req, res) => {
 });
 
 const saveDraftAnswer = asyncHandler(async (req, res) => {
+  console.log("Save Draft API HIT!");
   const { interviewId } = req.params;
   const { answer } = req.body;
+  console.log("Req Body: ", req.body);
+  console.log("Req params: ", req.params);
 
   if (!answer.trim()) {
     throw new ApiError(400, "Answer is required");
@@ -148,6 +151,7 @@ const saveDraftAnswer = asyncHandler(async (req, res) => {
 });
 
 const nextQuestion = asyncHandler(async (req, res) => {
+  console.log("Next Question API HIT!");
   const { interviewId } = req.params;
   const { answer } = req.body;
 
@@ -175,7 +179,7 @@ const nextQuestion = asyncHandler(async (req, res) => {
   const currentQuestion = questionSet.questions[mockInterview.currentQuestionIndex];
 
   const existingAnswer = mockInterview.answers.find((item) => (
-    item.questionId === currentQuestion._id
+    item.questionId.toString() === currentQuestion._id.toString()
   ));
 
   if (existingAnswer) {
@@ -185,8 +189,8 @@ const nextQuestion = asyncHandler(async (req, res) => {
       questionId: currentQuestion._id,
       answer
     });
-    await mockInterview.save();
   }
+  await mockInterview.save();
 
   if (mockInterview.currentQuestionIndex >= questionSet.questions.length - 1) {
     mockInterview.status = "completed";
@@ -219,7 +223,7 @@ const nextQuestion = asyncHandler(async (req, res) => {
             currentQuestion: nextQuestion,
             status: mockInterview.status
           },
-          "Move to next question successfully"
+          "Moved to next question successfully"
         )
       )
   }

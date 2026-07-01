@@ -91,9 +91,6 @@ function Sidebar() {
             ? "active"
             : ""
             }`}
-            onClick={() => {
-              navigate("");
-            }}
           >
             <Video className='mock-interview-icon' size={15} />
             <p>Mock Interview</p>
@@ -110,7 +107,7 @@ function Sidebar() {
             <ChartColumn className='chart-column-icon' size={15} />
             <p>Feedback</p>
           </div>
-          
+
           <div className={`user-profile-navigation-container ${location.pathname === "/user-profile"
             ? "active"
             : ""

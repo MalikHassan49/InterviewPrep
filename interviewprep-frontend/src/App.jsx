@@ -13,6 +13,7 @@ import ResumeCard from './components/Resume/ResumeCard/ResumeCard'
 import UploadResume from './pages/UploadResume/UploadResume'
 import ResumeAnalysis from './pages/ResumeAnalysis/ResumeAnalysis'
 import QuestionsPage from './pages/QuestionsPage/QuestionsPage'
+import MockInterview from './pages/MockInterview/MockInterview'
 
 function App() {
   const { user, loading } = useAuth();
@@ -68,6 +69,10 @@ function App() {
 
       <Route path='/questions-page' element={
         <QuestionsPage />
+      } />
+
+      <Route path='/mock-interview/:interviewId' element={
+        <MockInterview />
       } />
     </Routes>
   )

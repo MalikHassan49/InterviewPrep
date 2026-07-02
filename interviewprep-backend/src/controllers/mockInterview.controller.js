@@ -84,7 +84,8 @@ const getInterviewDetails = asyncHandler(async (req, res) => {
           totalQuestions: questionSet.questions.length,
           currentQuestion,
           status: mockInterview.status,
-          answers: mockInterview.answers
+          answers: mockInterview.answers,
+          startedAt: mockInterview.startedAt
         },
         "Interview details fetched successfully"
       )
@@ -230,4 +231,42 @@ const nextQuestion = asyncHandler(async (req, res) => {
 
 });
 
-export { startMockInterview, getInterviewDetails, saveDraftAnswer, nextQuestion }
+const endInterview = asyncHandler(async (req, res) => {
+  console.log("Interview end successfully");
+  const { interviewId } = req.params;
+
+  const interview = await MockInterview.findOne({
+    _id: interviewId,
+    owner: req.user?._id
+  });
+
+  if (!interview) {
+    throw new ApiError(404, "Interview not found");
+  }
+
+  const questionSet = await InterviewQuestion.findById({
+    _id: interview.questionSetId
+  });
+
+  interview.status = "completed";
+  await interview.save();
+
+  const answeredQuestions = interview.answers.length;
+  const totalQuestions = questionSet.questions.length;
+
+  return res
+    .status(200)
+    .json(
+      new ApiResponse(
+        200,
+        {
+          interview,
+          answeredQuestions,
+          totalQuestions
+        },
+        "interview ended successfully"
+      )
+    )
+});
+
+export { startMockInterview, getInterviewDetails, saveDraftAnswer, nextQuestion, endInterview }

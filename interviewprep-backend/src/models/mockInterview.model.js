@@ -36,7 +36,11 @@ const mockInterviewSchema = new Schema({
     ],
     default: "in-progress"
   },
-  answers: [answerSchema]
+  answers: [answerSchema],
+  startedAt: {
+    type: Date,
+    default: Date.now
+  }
 }, { timestamps: true });
 
 export const MockInterview = mongoose.model("MockInterview", mockInterviewSchema);

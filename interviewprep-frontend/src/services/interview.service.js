@@ -17,7 +17,7 @@ export const getInterviewDetails = async (interviewId) => {
 
 export const saveDraft = async (interviewId, answer) => {
   const response = await axiosInstance.post(
-    `/api/v1/interview/${interviewId}/save-draft`, 
+    `/api/v1/interview/${interviewId}/save-draft`,
     {
       answer
     }
@@ -27,10 +27,17 @@ export const saveDraft = async (interviewId, answer) => {
 
 export const nextQuestion = async (interviewId, answer) => {
   const response = await axiosInstance.post(
-    `/api/v1/interview/${interviewId}/next-question`, 
+    `/api/v1/interview/${interviewId}/next-question`,
     {
       answer
     }
+  );
+  return response.data;
+}
+
+export const endInterview = async (interviewId) => {
+  const response = await axiosInstance.patch(
+    `/api/v1/interview/${interviewId}/end`
   );
   return response.data;
 }

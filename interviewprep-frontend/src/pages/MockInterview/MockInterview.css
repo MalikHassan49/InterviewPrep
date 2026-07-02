@@ -414,3 +414,59 @@
   color: #582f0e;
   font-size: 14px;
 }
+
+/* interview complete screen css */
+.interview-complete-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  height: 260px;
+  background-color: #ffffff;
+  border-radius: 15px;
+  border: 1px solid lightgray;
+  box-shadow: 0px 0px 6px rgb(0, 0, 255, 0.2);
+}
+
+.interview-complete-circle-check-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgb(16, 185, 129, 0.2);
+  padding: 10px;
+  border-radius: 15px;
+  width: 55px;
+  height: 55px;
+}
+
+.interview-circle-check-icon {
+  width: 30px;
+  height: 30px;
+  color: #10b981;
+}
+
+.feedback-report-btn-container button {
+  color: #ffffff;
+  background-color: #10b981;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.feedback-report-btn-container button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0px 0px 4px rgb(0, 0, 255, 0.1);
+}
+
+.interview-complete-screen h2 {
+  font-size: 22px;
+}
+
+.interview-complete-screen p {
+  color: rgb(95, 94, 94);
+  font-size: 14px;
+}

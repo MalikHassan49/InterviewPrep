@@ -66,6 +66,9 @@ function QuestionsPage() {
     try {
       setIsRegerating(true);
       const response = await regenerateQuestions();
+      console.log("Regenerate Response: ", response);
+      console.log("Regenerate Data: ", response?.data);
+      console.log("Regenerate Questions: ", response?.data?.questions);
       setQuestions(response.data.questions);
       toast.success("Questions regerated successfully");
     } catch (error) {

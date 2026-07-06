@@ -7,6 +7,7 @@ import { useParams } from 'react-router-dom';
 import { endInterview, getInterviewDetails, nextQuestion, saveDraft } from '../../services/interview.service';
 import toast from 'react-hot-toast';
 import Loader from '../../components/Loader/Loader';
+import { useNavigate } from 'react-router-dom';
 
 function MockInterview() {
   const INTERVIEW_DURATION = 600
@@ -18,8 +19,8 @@ function MockInterview() {
   const [isSaved, setIsSaved] = useState(false);
   const [isInterviewCompleted, setIsInterviewCompleted] = useState(false);
   const [timeUp, setTimeUp] = useState(false);
+  const navigate = useNavigate();
   const { interviewId } = useParams();
-  console.log("InterviewId: ", interviewId);
 
   const fetchInterviewDetails = async () => {
     try {
@@ -55,13 +56,17 @@ function MockInterview() {
 
   const completeInterview = async () => {
     try {
+      setLoading(true);
       const response = await endInterview(interviewId);
       setIsInterviewCompleted(true);
       setInterview(response.data);
       console.log("Interview End Response: ", response);
     } catch (error) {
+      setLoading(false);
       toast.error("Failed to end interview");
       console.log(error);
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -94,11 +99,16 @@ function MockInterview() {
   useEffect(() => {
     if (!interview) return;
 
-    const currentAnswer = interview.answers.find((item) => {
-      item.questionId.toString() === interview.currentQuestion?._id.toString()
+    if (!interview?.answers) return;
+
+    console.log("Interview answers: ", interview?.answers);
+    const currentAnswer = interview?.answers.find((item) => {
+      return (
+        item.questionId.toString() === interview.currentQuestion?._id.toString()
+      );
     });
 
-    setAnswer(currentAnswer?.answer);
+    setAnswer(currentAnswer?.answer || "");
     console.log("Current Answer: ", currentAnswer);
 
   }, [interview]);
@@ -296,7 +306,6 @@ function MockInterview() {
                     </div>
                   </div>
                   <div className='answer-lower-container'>
-                    {console.log("Answer: ", answer)}
                     <div className='textarea-container'>
                       <textarea
                         disabled={isPaused}
@@ -363,7 +372,11 @@ function MockInterview() {
                     {interview.answeredQuestions} of {interview.totalQuestions} questions in {formattedTimeSpent}</p>
                 </div>
                 <div className='feedback-report-btn-container'>
-                  <button>
+                  <button
+                  onClick={() => {
+                    navigate(`/feedback-page/${interviewId}`);
+                  }}
+                  >
                     View Feedback Report
                   </button>
                 </div>

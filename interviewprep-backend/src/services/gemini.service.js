@@ -109,9 +109,77 @@ const generateInterviewQuestions = async (analysis) => {
 
   const cleanResponse = cleanAIJSON(rawString);
   const parsedQuestions = JSON.parse(cleanResponse);
+  console.log("Parsed Questions length: ", parsedQuestions.length);
+  console.log("Parsed Questions: ", parsedQuestions);
   const validatedQuestions = interviewQuestionsSchema.parse(parsedQuestions);
 
   return validatedQuestions;
 };
 
-export { analyzeResumeWithGemini, generateInterviewQuestions }
+const generateInterviewFeedback = async (interviewContent) => {
+  const prompt = `
+  You are a Senior Technical Interviewer and Career Coach.
+
+  Evaluate the candidate interview's performance based on the following interview questions and answers.
+
+  INTERVIEW DATA: 
+  ${interviewContent}
+
+  Evaluation Criteria:
+
+  1. Communication Skills (0-100)
+  2. Technical Knowledge (0-100)
+  3. Confidence (0-100)
+  4. Problem Solving (0-100)
+  5. Clarity (0-100)
+
+  Return strengths:
+  - 5 Minimum points
+
+  Return improvements:
+  - 5 Minimum points
+
+  Return Recommendations:
+  - Minimum 5 actionable recommendations
+
+  Return summary:
+  - 2 to 4 professional sentences
+
+  IMPORTANT RULES:
+
+  1. Return ONLY valid JSON.
+  2. No markdown.
+  3. No explanations.
+  4. No code fences.
+  5. Must be json.parse() compatible
+
+  Return EXACTLY: 
+
+  {
+    "overallScore" : 0,
+    "communication" : 0,
+    "technical" : 0,
+    "confidence" : 0,
+    "problemSolving" : 0,
+    "clarity" : 0,
+    "summary" : "",
+    "strengths" : [],
+    "recommendations" : [],
+    "improvements" : []
+  }
+  `;
+
+  const response = await ai.models.generateContent({
+    model: "gemini-2.5-flash",
+    contents: prompt
+  });
+
+  const rawString = response.text;
+
+  const cleanResponse = cleanAIJSON(rawString);
+  const parsedFeedback = JSON.parse(cleanResponse);
+
+  return parsedFeedback;
+}
+
+export { analyzeResumeWithGemini, generateInterviewQuestions, generateInterviewFeedback }

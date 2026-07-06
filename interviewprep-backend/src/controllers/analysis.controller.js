@@ -198,6 +198,7 @@ const generateQuestions = asyncHandler(async (req, res) => {
   };
 
   const questions = await generateInterviewQuestions(analysis);
+  console.log("Questions: ", questions);
 
   await InterviewQuestion.findOneAndUpdate({
     owner: userId
@@ -233,6 +234,7 @@ const regenerateQuestions = asyncHandler(async (req, res) => {
   }
 
   const questions = await generateInterviewQuestions(analysis);
+  console.log("Generate interview Questions: ", questions);
 
   const updatedQuestions = await InterviewQuestion.findOneAndUpdate({
     owner: userId

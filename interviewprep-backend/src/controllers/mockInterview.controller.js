@@ -3,6 +3,7 @@ import { MockInterview } from "../models/mockInterview.model.js";
 import { ApiError } from "../utils/ApiError.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
+import { generateFeedback } from "./feedback.controller.js";
 
 
 const startMockInterview = asyncHandler(async (req, res) => {
@@ -251,6 +252,11 @@ const endInterview = asyncHandler(async (req, res) => {
   interview.status = "completed";
   await interview.save();
 
+  const feedback = await generateFeedback(
+    interview._id,
+    req.user._id
+  );
+
   const answeredQuestions = interview.answers.length;
   const totalQuestions = questionSet.questions.length;
 
@@ -262,6 +268,7 @@ const endInterview = asyncHandler(async (req, res) => {
         {
           interview,
           answeredQuestions,
+          feedback,
           totalQuestions
         },
         "interview ended successfully"

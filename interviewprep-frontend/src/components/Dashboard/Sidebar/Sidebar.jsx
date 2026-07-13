@@ -87,7 +87,7 @@ function Sidebar() {
             <p>Questions</p>
           </div>
 
-          <div className={`mock-interview-navigation-container ${location.pathname === "/mock-interview"
+          <div className={`mock-interview-navigation-container ${location.pathname.startsWith("/mock-interview")
             ? "active"
             : ""
             }`}
@@ -96,24 +96,21 @@ function Sidebar() {
             <p>Mock Interview</p>
           </div>
 
-          <div className={`chart-column-navigation-container ${location.pathname === "/feedback-page"
+          <div className={`chart-column-navigation-container ${location.pathname.startsWith("/feedback-page")
             ? "active"
             : ""
             }`}
-            // onClick={() => {
-            //   navigate("/feedback-page");
-            // }}
           >
             <ChartColumn className='chart-column-icon' size={15} />
             <p>Feedback</p>
           </div>
 
-          <div className={`user-profile-navigation-container ${location.pathname === "/user-profile"
+          <div className={`user-profile-navigation-container ${location.pathname === "/profile"
             ? "active"
             : ""
             }`}
             onClick={() => {
-              navigate("");
+              navigate("/profile");
             }}
           >
             <User className='user-profile-icon' size={15} />

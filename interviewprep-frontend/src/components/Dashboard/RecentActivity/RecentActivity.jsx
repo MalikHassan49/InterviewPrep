@@ -1,7 +1,29 @@
 import { Clock, ArrowRight } from 'lucide-react';
+import { formatDistanceToNow } from "date-fns";
 import './RecentActivity.css'
+import { useProfile } from '../../../hooks/useProfile';
+import { useEffect, useState } from 'react';
+import { getActivities } from '../../../services/activity.service';
 
 function RecentActivity() {
+
+  const { profile } = useProfile();
+  const [activities, setActivities] = useState([]);
+
+  const fetchActivities = async () => {
+    try {
+      const response = await getActivities();
+      console.log("Activity Data: ", response.data);
+      setActivities(response.data);
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
+  useEffect(() => {
+    fetchActivities();
+  }, []);
+
   return (
     <div>
       <div className='activities-container'>
@@ -12,62 +34,35 @@ function RecentActivity() {
             <ArrowRight />
           </div>
         </div>
-        <div className='recent-activity'>
-          <div className='recent-activity-left-container'>
-            <div className='clock-container'>
-              <Clock className='first-clock-icon' size={18} />
+        {
+          activities.map((activity) => (
+            <div
+              key={activity._id}
+              className='recent-activity'>
+              <div className='recent-activity-left-container'>
+                <div className='clock-container'>
+                  <Clock className='first-clock-icon' size={18} />
+                </div>
+                <div className='activity-content'>
+                  <p className='main-heading'>{activity.title}</p>
+                  <p className='sub-heading'>{activity.description}</p>
+                </div>
+              </div>
+              <div>
+                <p className='activity-time-para'>
+                  {
+                    formatDistanceToNow(
+                      new Date(activity.createdAt),
+                      {
+                        addSuffix: true
+                      }
+                    )
+                  }
+                </p>
+              </div>
             </div>
-            <div>
-              <p className='main-heading'>Mock Interview Completed</p>
-              <p className='sub-heading'>Software Engineer Position</p>
-            </div>
-          </div>
-          <div>
-            <p className='activity-time-para'>2 hours ago</p>
-          </div>
-        </div>
-        <div className='recent-activity'>
-          <div className='recent-activity-left-container'>
-            <div className='clock-container'>
-              <Clock className='second-clock-icon' size={18} />
-            </div>
-            <div>
-              <p className='main-heading'>Resume Analyzed</p>
-              <p className='sub-heading'>ATS Score: 92/100</p>
-            </div>
-          </div>
-          <div>
-            <p className='activity-time-para'>1 day ago</p>
-          </div>
-        </div>
-        <div className='recent-activity'>
-          <div className='recent-activity-left-container'>
-            <div className='clock-container'>
-              <Clock className='third-clock-icon' size={18} />
-            </div>
-            <div>
-              <p className='main-heading'>Practical Questions Generated</p>
-              <p className='sub-heading'>15 technical questions created</p>
-            </div>
-          </div>
-          <div>
-            <p className='activity-time-para'>2 days ago</p>
-          </div>
-        </div>
-        <div className='recent-activity last-recent-activity'>
-          <div className='recent-activity-left-container'>
-            <div className='clock-container'>
-              <Clock className='fourth-clock-icon' size={18} />
-            </div>
-            <div>
-              <p className='main-heading'>Profile Updated</p>
-              <p className='sub-heading'>Add new skills</p>
-            </div>
-          </div>
-          <div>
-            <p className='activity-time-para'>3 days ago</p>
-          </div>
-        </div>
+          ))
+        }
       </div>
     </div>
   )

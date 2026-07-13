@@ -8,6 +8,7 @@ import Loader from "../../components/Loader/Loader";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import { startMockInterview } from "../../services/interview.service";
+import { getProfile } from "../../services/profile.service";
 
 function QuestionsPage() {
   const [questions, setQuestions] = useState([]);
@@ -16,6 +17,7 @@ function QuestionsPage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedDifficulty, setSelectedDifficulty] = useState("All");
   const [isRegerating, setIsRegerating] = useState(false);
+  const [desiredRole, setDesiredRole] = useState("");
   const navigate = useNavigate();
 
   const fetchQuestions = async () => {
@@ -23,7 +25,7 @@ function QuestionsPage() {
       setLoading(true);
 
       const response = await getQuestions();
-      setQuestions(response.data.questions);
+      setQuestions(response?.data?.questions);
       console.log("Questions Response: ", response);
     } catch (error) {
       console.log(error);
@@ -36,12 +38,27 @@ function QuestionsPage() {
     fetchQuestions();
   }, []);
 
+
+  const fetchProfile = async () => {
+    try {
+      const response = await getProfile();
+      console.log("Desired Role Response: ", response);
+      setDesiredRole(response?.data?.profile?.desiredRole);
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
+  useEffect(() => {
+    fetchProfile();
+  });
+
   if (loading) {
     return <Loader />;
   }
 
   const filteredQuestions =
-    questions.filter((question) => {
+    questions?.filter((question) => {
       const matchesSearch = question.question.toLowerCase()
         .includes(searchTerm.toLowerCase())
 
@@ -101,7 +118,7 @@ function QuestionsPage() {
           <div className="questions-main-heading-container">
             <div className="questions-main-heading-upper-container">
               <h3>Interview Questions</h3>
-              <p>Generated for: Sofware Engineer</p>
+              <p>Generated for: {desiredRole || "Software Engineer"}</p>
             </div>
             <div className="questions-right-heading-container">
               <div className="questions-container-btns-container">
@@ -217,7 +234,7 @@ function QuestionsPage() {
               </div>
             </div>
             <div className="questions-category-difficult-lower-container">
-              <p>Showing <span className="question-para">{filteredQuestions.length}</span> of {questions.length} questions</p>
+              <p>Showing <span className="question-para">{filteredQuestions.length}</span> of {questions?.length} questions</p>
             </div>
           </div>
           {/* questions section */}

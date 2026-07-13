@@ -1,7 +1,10 @@
 import { FileText, Video, TrendingUp } from 'lucide-react';
 import './StatsCards.css'
+import { useProfile } from '../../../hooks/useProfile';
 
 function StatsCards() {
+  const { profile } = useProfile();
+
   return (
     <div>
       <div className='user-interview-credentials-container'>
@@ -13,8 +16,8 @@ function StatsCards() {
             </div>
           </div>
           <div className='interview-lower-container'>
-            <h2>12</h2>
-            <p>+3 this month</p>
+            <h2>{profile?.profile?.totalInterviews}</h2>
+            <p>+{profile?.interviewsThisMonth} this month</p>
           </div>
         </div>
         <div className='user-interview-container'>
@@ -25,8 +28,8 @@ function StatsCards() {
             </div>
           </div>
           <div className='interview-lower-container'>
-            <h2>Analyzed</h2>
-            <p>ATS Score: 85/100</p>
+            <h2>{profile?.analysis?.analyzed}</h2>
+            <p>ATS Score: {profile?.analysis?.atsScore} / 100</p>
           </div>
         </div>
         <div className='user-interview-container'>
@@ -37,8 +40,13 @@ function StatsCards() {
             </div>
           </div>
           <div className='interview-lower-container'>
-            <h2>85%</h2>
-            <p>+5 from last session</p>
+            <h2>{profile?.profile?.averageScore}%</h2>
+            <p>{profile?.profile?.totalInterviews < 2
+              ? "No previous session"
+              : `${profile?.scoreDifference >= 0
+                ? "+" : ""
+              }${profile?.scoreDifference} from last session`
+            }</p>
           </div>
         </div>
       </div>

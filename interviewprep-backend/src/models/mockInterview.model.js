@@ -40,6 +40,17 @@ const mockInterviewSchema = new Schema({
   startedAt: {
     type: Date,
     default: Date.now
+  },
+  overallScore: {
+    type: Number,
+    default: 0
+  },
+  isCompleted: {
+    type: Boolean,
+    default: false
+  },
+  completedAt: {
+    type: Date
   }
 }, { timestamps: true });
 

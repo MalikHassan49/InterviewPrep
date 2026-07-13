@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import Header from '../../components/Dashboard/Header/Header';
 import Sidebar from '../../components/Dashboard/Sidebar/Sidebar';
 import './FeedBack.css';
@@ -7,11 +7,19 @@ import { useEffect } from 'react';
 import { getFeedback } from '../../services/feedback.service';
 import { useState } from 'react';
 import Loader from '../../components/Loader/Loader';
+import { useRef } from 'react';
+import jsPDF from "jspdf";
+import html2canvas from "html2canvas";
+import { practiceAgain } from '../../services/interview.service';
+import { Navigate } from 'react-router-dom';
 
 function FeedBack() {
   const [feedback, setFeedback] = useState(null);
   const [loading, setLoading] = useState(true);
   const { interviewId } = useParams();
+  const pdfRef = useRef(null);
+  const downloadPDFRef = useRef(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchFeedback = async () => {
@@ -69,12 +77,93 @@ function FeedBack() {
     return "danger";
   }
 
+  const getCircleColor = (score) => {
+    if (score >= 80) return "#10b981";
+    if (score >= 60) return "#2563eb";
+    if (score >= 40) return "#f59e0b";
+
+    return "#ef4444";
+  };
+
+  const circleColor = getCircleColor(feedback.overallScore);
+
+  const downloadPDF = async () => {
+    try {
+      downloadPDFRef.current.style.display = "none";
+      const element = pdfRef.current;
+      const canvas = await html2canvas(element);
+
+      const imageData = canvas.toDataURL("image/png");
+
+      const pdf = new jsPDF(
+        "p",
+        "mm",
+        "a4"
+      );
+
+      const pdfWidth = pdf.internal.pageSize.getWidth();
+
+      const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+      console.log("Canvas Height: ", canvas.height);
+      console.log("Canvas Width: ", canvas.width);
+      console.log("PDf Height: ", pdfHeight);
+      console.log("PDf Width: ", pdfWidth);
+
+      pdf.addImage(
+        imageData,
+        "PNG",
+        0,
+        0,
+        pdfWidth,
+        pdfHeight
+      );
+
+      pdf.save("feedback-report.pdf");
+      downloadPDFRef.current.style.display = "block";
+    } catch (error) {
+      downloadPDFRef.current.style.display = "block";
+      console.log(error);
+    }
+  }
+
+  const generatedDate = new Date(feedback.generatedAt).toLocaleString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric"
+  })
+
+  const handlePracticeAgain = async () => {
+    try {
+      setLoading(true);
+      const response = await practiceAgain(interviewId);
+      console.log("New Interview Response: ", response);
+      const newInterviewId = response?.data?._id;
+      navigate(`/mock-interview/${newInterviewId}`);
+    } catch (error) {
+      setLoading(false);
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  const handleDasboard = () => {
+    navigate("/dashboard");
+  }
+
+  const handleViewQuestions = () => {
+    navigate("/questions-page");
+  }
+
   return (
-    <div className="feedback-container">
+    <div
+      className="feedback-container">
       <Sidebar />
       <main>
         <Header />
-        <section className='feedback-section'>
+        <section
+          ref={pdfRef}
+          className='feedback-section'>
           {/* feedback upper container */}
           <div className='feedback-upper-container'>
             <div className='feedback-upper-left-container'>
@@ -82,18 +171,22 @@ function FeedBack() {
                 <h3>FeedBack Report</h3>
               </div>
               <div className='feedback-upper-left-para'>
-                <p>Software Engineer Interview . June 21, 2026</p>
+                <p>Software Engineer Interview . {generatedDate}</p>
               </div>
             </div>
             <div className='feedback-upper-right-container'>
-              <button>
+              <button
+                ref={downloadPDFRef}
+                onClick={downloadPDF}
+              >
                 <Download className='feedback-download-icon' />
                 Download PDF
               </button>
             </div>
           </div>
           {/* feedback second container */}
-          <div className='interview-feedbacks-containers'>
+          <div
+            className='interview-feedbacks-containers'>
             {/* first container */}
             <div className='feedback'>
               <div className='feedback-icon-container'>
@@ -158,7 +251,13 @@ function FeedBack() {
           {/* Performance container */}
           <div className='performance-container'>
             <div className='performance-left-container'>
-              <div className='performance-ats-circle-container'>
+              <div
+                style={{
+                  background: `conic-gradient(
+                ${circleColor} ${feedback.overallScore * 3.6}deg, #e5e7eb 0deg
+                )`
+                }}
+                className='performance-ats-circle-container'>
                 <div className='performance-ats-inner-circle'>
                   <div>
                     <h1>{feedback.overallScore}</h1>
@@ -179,7 +278,7 @@ function FeedBack() {
                 <div>
                   <h3>
                     {
-                      getPerformanceTitle(feedback.overallScore)                      
+                      getPerformanceTitle(feedback.overallScore)
                     }</h3>
                 </div>
                 <div>
@@ -199,11 +298,11 @@ function FeedBack() {
                   <div className='performance-outerbar-container'>
                     {/* performance inner container */}
                     <div
-                     style={{
-                      width: `${feedback.communication}%`
-                     }}
-                     className='performance-innerbar-container'>
-                    
+                      style={{
+                        width: `${feedback.communication}%`
+                      }}
+                      className='performance-innerbar-container'>
+
                     </div>
                   </div>
                 </div>
@@ -216,11 +315,11 @@ function FeedBack() {
                   {/* performance outer container */}
                   <div className='performance-outerbar-container technical-performance-outerbar-container'>
                     {/* performance inner container */}
-                    <div 
-                    style={{
-                      width: `${feedback.technical}%`
-                    }}
-                    className='performance-innerbar-container technical-innerbar-container'>
+                    <div
+                      style={{
+                        width: `${feedback.technical}%`
+                      }}
+                      className='performance-innerbar-container technical-innerbar-container'>
 
                     </div>
                   </div>
@@ -234,11 +333,11 @@ function FeedBack() {
                   {/* performance outer container */}
                   <div className='performance-outerbar-container problem-solving-outerbar-container'>
                     {/* performance inner container */}
-                    <div 
-                    style={{
-                      width: `${feedback.problemSolving}%`
-                    }}
-                    className='performance-innerbar-container problem-solving-innerbar-container'>
+                    <div
+                      style={{
+                        width: `${feedback.problemSolving}%`
+                      }}
+                      className='performance-innerbar-container problem-solving-innerbar-container'>
 
                     </div>
                   </div>
@@ -252,11 +351,11 @@ function FeedBack() {
                   {/* performance outer container */}
                   <div className='performance-outerbar-container performance-confidence-outerbar-container'>
                     {/* performance inner container */}
-                    <div 
-                    style={{
-                      width: `${feedback.confidence}%`
-                    }}
-                    className='performance-innerbar-container performance-confidence-innerbar-container'>
+                    <div
+                      style={{
+                        width: `${feedback.confidence}%`
+                      }}
+                      className='performance-innerbar-container performance-confidence-innerbar-container'>
                     </div>
                   </div>
                 </div>
@@ -269,11 +368,11 @@ function FeedBack() {
                   {/* performance outer container */}
                   <div className='performance-outerbar-container performance-clarity-outerbar-container'>
                     {/* performance inner container */}
-                    <div 
-                    style={{
-                      width: `${feedback.clarity}%`
-                    }}
-                    className='performance-innerbar-container performance-clarity-innerbar-container'>
+                    <div
+                      style={{
+                        width: `${feedback.clarity}%`
+                      }}
+                      className='performance-innerbar-container performance-clarity-innerbar-container'>
 
                     </div>
                   </div>
@@ -364,15 +463,21 @@ function FeedBack() {
           </div>
           {/* buttons */}
           <div className='feedback-btns-container'>
-            <div className='feedback-practice-btn-container'>
+            <div
+              onClick={handlePracticeAgain}
+              className='feedback-practice-btn-container'>
               <RefreshCcw className='feedback-refresh-ccw-icon' />
               <button>Practice Again</button>
             </div>
             <div>
-              <button className='feedback-view-questions-btn'>View Questions</button>
+              <button
+                onClick={handleViewQuestions}
+                className='feedback-view-questions-btn'>View Questions</button>
             </div>
             <div>
-              <button className='feedback-dashboard-btn'>
+              <button
+                onClick={handleDasboard}
+                className='feedback-dashboard-btn'>
                 Dashboard
               </button>
             </div>

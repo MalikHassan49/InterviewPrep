@@ -6,7 +6,7 @@ import { useState } from 'react'
 import { replaceResume, uploadResume } from '../../../services/resume.service'
 
 
-function ResumeUploadBox({ setResume, setIsReplacing, isReplacing = false }) {
+function ResumeUploadBox({ setResume, setIsReplacing, isReplacing = false, setAnalysis }) {
   const [selectedFile, setSelectedFile] = useState(null);
   const [error, setError] = useState("");
   const [isDragging, setIsDragging] = useState(false);
@@ -88,6 +88,7 @@ function ResumeUploadBox({ setResume, setIsReplacing, isReplacing = false }) {
         if (response?.success) {
           setResume(response.data);
           setIsReplacing(false);
+          setAnalysis(null);
         }
       }
       else {

@@ -60,6 +60,7 @@ function ResumeCard({ resume, setResume, setIsReplacing, setIsAnalyzing, isAnaly
 
   const handleReplaceResume = () => {
     setIsReplacing(true);
+    setAnalysis(null);
   }
 
   // analyze resume

@@ -15,6 +15,7 @@ import ResumeAnalysis from './pages/ResumeAnalysis/ResumeAnalysis'
 import QuestionsPage from './pages/QuestionsPage/QuestionsPage'
 import MockInterview from './pages/MockInterview/MockInterview'
 import FeedBack from './pages/FeedBack/FeedBack'
+import Profile from './pages/Profile/Profile'
 
 function App() {
   const { user, loading } = useAuth();
@@ -78,6 +79,10 @@ function App() {
 
       <Route path='/feedback-page/:interviewId' element={
         <FeedBack />
+      } />
+
+      <Route path='/profile' element={
+        <Profile />
       } />
     </Routes>
   )

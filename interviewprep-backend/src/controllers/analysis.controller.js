@@ -7,6 +7,7 @@ import { asyncHandler } from "../utils/asyncHandler.js"
 import { generateAnalysisPDF } from "../services/pdfReport.service.js";
 import { generateInterviewQuestions } from "../services/gemini.service.js";
 import { InterviewQuestion } from "../models/interviewQuestion.model.js";
+import { Activity } from "../models/activity.model.js";
 
 const analyzeResume = asyncHandler(async (req, res) => {
   console.log("Analyze resume API HIT!");
@@ -51,6 +52,14 @@ const analyzeResume = asyncHandler(async (req, res) => {
     missingKeywords: parsedData.missingKeywords,
     recommendations: parsedData.recommendations
   });
+
+  await Activity.create({
+    owner: userId,
+    type: "resume_analyzed",
+    title: "Resume Analyzed",
+    description: `ATS Score ${analysis.atsScore}/100`
+  });
+
   return res
     .status(200)
     .json(
@@ -123,6 +132,13 @@ const reAnalyzeResume = async (req, res) => {
   if (!updatedAnalysis) {
     throw new ApiError(404, "Analysis not found");
   }
+
+  await Activity.create({
+    owner: userId,
+    type: "resume_analyzed",
+    title: "Resume Re-Analyzed",
+    description: `ATS Score ${updatedAnalysis.atsScore}/100`
+  });
 
   return res
     .status(200)
@@ -208,6 +224,13 @@ const generateQuestions = asyncHandler(async (req, res) => {
   }, {
     upsert: true,
     returnDocument: "after"
+  });
+
+  await Activity.create({
+    owner: userId,
+    type: "questions_generated",
+    title: "Practical Questions Generated",
+    description: `${questions.length} Technical Questions Created`
   });
 
   return res

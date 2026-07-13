@@ -1,6 +1,8 @@
+import { Activity } from "../models/activity.model.js";
 import { Feedback } from "../models/feedback.model.js";
 import { InterviewQuestion } from "../models/interviewQuestion.model.js";
 import { MockInterview } from "../models/mockInterview.model.js";
+import { Profile } from "../models/profile.model.js";
 import { generateInterviewFeedback } from "../services/gemini.service.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
@@ -11,6 +13,14 @@ const generateFeedback = async (interviewId, ownerId) => {
 
   if (!interview) {
     throw new ApiError(400, "Interview not found");
+  }
+
+  const existingFeedback = await Feedback.findOne({
+    interview: interviewId
+  });
+
+  if (existingFeedback) {
+    return existingFeedback;
   }
 
   const questionSet = await InterviewQuestion.findById(interview.questionSetId);
@@ -39,6 +49,47 @@ const generateFeedback = async (interviewId, ownerId) => {
 
   const feedbackData = await generateInterviewFeedback(interviewContent);
 
+  await MockInterview.findByIdAndUpdate(
+    interviewId,
+    {
+      overallScore: feedbackData.overallScore,
+      isCompleted: true,
+      completedAt: new Date()
+    }
+  );
+
+  const totalInterviews = await MockInterview.countDocuments({
+    owner: ownerId,
+    isCompleted: true
+  });
+
+  const stats = await MockInterview.aggregate([
+    {
+      $match: {
+        owner: ownerId,
+        isCompleted: true
+      }
+    },
+    {
+      $group: {
+        _id: null,
+        averageScore: {
+          $avg: "$overallScore"
+        }
+      }
+    }
+  ]);
+
+  const averageScore = stats.length > 0 ? Math.round(stats[0].averageScore) : 0;
+
+  await Profile.findOneAndUpdate(
+    { owner: ownerId },
+    {
+      totalInterviews,
+      averageScore
+    }
+  );
+
   const feedback = await Feedback.create({
     interview: interview._id,
     owner: ownerId,
@@ -52,6 +103,13 @@ const generateFeedback = async (interviewId, ownerId) => {
     strengths: feedbackData.strengths,
     improvements: feedbackData.improvements,
     recommendations: feedbackData.recommendations
+  });
+
+  await Activity.create({
+    owner: ownerId,
+    type: "mock_interview_completed",
+    title: "Mock Interview Completed",
+    description: `${feedbackData.overallScore}/100`
   });
 
   return feedback;
@@ -81,4 +139,4 @@ const getFeedback = asyncHandler(async (req, res) => {
     )
 });
 
-export { generateFeedback, getFeedback }
+export {  generateFeedback, getFeedback }

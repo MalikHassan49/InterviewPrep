@@ -59,7 +59,7 @@
 .recent-activity-left-container {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .clock-container {
@@ -85,6 +85,13 @@
 
 .fourth-clock-icon {
   color: #ff9500;
+}
+
+.activity-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
 }
 
 .main-heading {

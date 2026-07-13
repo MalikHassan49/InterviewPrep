@@ -1,0 +1,602 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+.profile-container {
+  display: flex;
+}
+
+main {
+  margin-left: 200px;
+  width: calc(100% - 200px);
+  background-color: whitesmoke;
+}
+
+.profile-section {
+  padding: 32px;
+  margin-top: 70px;
+  width: 72%;
+  min-height: calc(100vh - 12vh);
+  background-color: whitesmoke;
+}
+
+.profile-main-heading-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+}
+
+.profile-main-heading-container p {
+  font-size: 15px;
+  color: gray;
+}
+
+.user-info-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 100px;
+  padding: 20px;
+  margin-top: 30px;
+  border: 1px solid lightgray;
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0px 0px 6px rgba(128, 128, 128, 0.2);
+}
+
+.user-info-left-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.user-info-inner-left-container {
+  color: #ffffff;
+  font-size: 1.8rem;
+  font-weight: bold;
+  background-color: rgb(0, 0, 255, 0.65);
+  padding: 18px 14px;
+  border-radius: 12px;
+}
+
+.user-info-inner-right-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+  gap: 3px;
+}
+
+.user-email-and-city-conatiner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.user-city-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  color: gray;
+  font-size: 13px;
+}
+
+.mappin-icon {
+  width: 15px;
+}
+
+.user-mail-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  color: gray;
+  font-size: 13px;
+}
+
+.mail-icon {
+  width: 15px;
+}
+
+.user-role {
+  font-size: 15px;
+  color: rgb(92, 91, 91);
+}
+
+.edit-btn-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid lightgray;
+  padding: 4px 8px;
+  border-radius: 10px;
+  background-color: rgb(211, 211, 211, 0.2);
+  cursor: pointer;
+  box-shadow: 0px 0px 6px rgb(211, 211, 211, 0.4);
+  transition: all 0.3s ease;
+}
+
+
+.edit-btn-container:hover {
+  transform: translateY(-3px);
+}
+
+.edit-btn-container button {
+  background: none;
+  border: none;
+  color: gray;
+  cursor: pointer;
+}
+
+.penline-icon {
+  width: 14px;
+  color: gray;
+}
+
+.user-profile-resume-container {
+  width: 100%;
+  min-height: 100px;
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0px 0px 4px rgb(211, 211, 211, 0.4);
+  margin-top: 30px;
+  border: 1px solid lightgray;
+}
+
+.user-profile-resume-upper-container {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid lightgray;
+  padding: 13px;
+}
+
+.profile-filetext-icon {
+  width: 16px;
+  color: gray;
+}
+
+.user-profile-resume-lower-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid lightgray;
+  margin: 25px;
+  padding: 18px;
+  border-radius: 15px;
+  background-color: rgb(211, 211, 211, 0.2);
+}
+
+.user-profile-resume-lower-leftside-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.user-profile-resume-lower-inner-left-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgb(16, 185, 129, 0.1);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.user-profile-filetext-icon {
+  width: 20px;
+  height: 20px;
+  color: #10B981;
+}
+
+.user-profile-lower-inner-right-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+  gap: 4px;
+}
+
+.user-profile-resume-lower-rightside-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  color: #10B981;
+  background-color: rgb(0, 128, 0, 0.1);
+  border-radius: 12px;
+  padding: 2px 4px;
+  font-size: 13px;
+  background-color: rgb(16, 185, 129, 0.1);
+}
+
+.user-profile-circle-check-icon {
+  width: 13px;
+}
+
+.resume-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.resume-upload-date {
+  font-size: 14px;
+  color: gray;
+}
+
+.user-form-container {
+  width: 100%;
+  min-height: 300px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  border: 1px solid lightgray;
+  margin-top: 30px;
+}
+
+form {
+  padding: 25px;
+  overflow: hidden;
+}
+
+.user-form-upper-container {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 5px;
+  font-size: 15px;
+  padding: 15px;
+  border-bottom: 1px solid lightgray;
+}
+
+.user-form-icon {
+  width: 15px;
+  color: gray;
+}
+
+.form-username-container, 
+.form-email-phone-container,
+.form-city-job-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+
+.form-email-phone-container,
+.form-city-job-container {
+  margin-top: 10px;
+}
+
+.first-name-container input,
+.form-email-container input,
+.form-city-container input {
+  width: 300px;
+  padding: 10px;
+  border-radius: 12px;
+  margin-top: 2px;
+  background-color: rgb(211, 211, 211, 0.2);
+  border: 1px solid lightgray;
+  outline: none;
+  transition: outline 1s ease;
+}
+
+.first-name-container input:focus,
+.form-email-container input:focus,
+.form-city-container input:focus {
+  border: 1px solid lightblue;
+  outline: 2px solid lightblue;
+}
+
+.second-name-container input,
+.form-phone-container input,
+.form-job-container input {
+  width: 300px;
+  padding: 10px;
+  border-radius: 12px;
+  margin-top: 2px;
+  border: 1px solid lightgray;
+  background-color: rgb(211, 211, 211, 0.2);
+  outline: none;
+  transition: outline 1s ease;
+}
+
+.second-name-container input:focus,
+.form-phone-container input:focus,
+.form-job-container input:focus {
+  border: 1px solid lightblue;
+  outline: 2px solid lightblue;
+}
+
+label {
+  font-size: 12px;
+  font-weight: 600;
+  color: gray;
+}
+
+.professional-summary-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+  margin-top: 20px;
+}
+
+.professional-summary-container textarea {
+  width: 100%;
+  height: 100px;
+  margin-top: 8px;
+  border-radius: 10px;
+  outline: none;
+  padding: 10px;
+  border: 1px solid lightgray;
+  background-color: rgb(211, 211, 211, 0.2);
+}
+
+.skills-container {
+  width: 100%;
+  min-height: 80px;
+  background-color: #ffffff;
+  border: 1px solid lightgray;
+  border-radius: 15px;
+  margin-top: 30px;
+  overflow: hidden;
+}
+
+.skills-upper-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid lightgray;
+  padding: 15px;
+}
+
+.skill-btn-container button {
+  color: rgb(0, 0, 255, 0.8);
+  padding: 4px 8px;
+  border-radius: 10px;
+  border: 1px solid lightgray;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.skill-btn-container button:hover {
+  transform: translateY(-2px);
+}
+
+.skills-lower-container {
+  display: flex;
+  justify-content: start;
+  align-items: start;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin: 20px;
+}
+
+.skill {
+  border: 1px solid gray;
+  width: fit-content;
+  padding: 5px;
+  font-size: 14px;
+  border-radius: 10px;
+}
+
+.add-skill-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px;
+}
+
+.skill-input-container input {
+  width: 290%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid lightgray;
+  outline: none;
+  transition: all 1s ease;
+  cursor: pointer;
+}
+
+.skill-input-container input:focus {
+  outline: 2px solid lightblue;
+  border: 1px solid lightblue;
+}
+
+.add-cancel-btn-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.add-btn-container button {
+  color: #ffffff;
+  background-color: rgb(0, 0, 255, 0.8);
+  padding: 10px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.add-btn-container button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0px 0px 4px rgb(0, 0, 255, 0.65);
+}
+
+.skill-cancel-btn-container button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4px 8px;
+  border: none;
+  border: 1px solid lightgray;
+  border-radius: 10px;
+  cursor: pointer;
+  background-color: rgb(211, 211, 211, 0.2);
+  transition: all 0.3s ease;
+}
+
+.skill-cancel-btn-container button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0px 0px 4px rgb(0, 128, 0, 0.3);
+}
+
+.x-icon {
+  width: 16px;
+}
+
+.target-role-container {
+  width: 100%;
+  min-height: 300px;
+  border: 1px solid lightgray;
+  background-color: #ffffff;
+  margin-top: 30px;
+  border-radius: 15px;
+}
+
+.target-role-upper-container {
+  border-bottom: 1px solid lightgray;
+  padding: 12px;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 6px;
+}
+
+.target-icon {
+  width: 15px;
+  color: gray;
+}
+
+.target-role-lower-container {
+  padding: 20px;
+}
+
+.user-role-container input,
+.user-desire-company-container input,
+.user-salary-range-container input,
+.user-profile-current-password-container input,
+.user-profile-new-password-container input,
+.user-profile-confirm-new-password-container input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid lightgray;
+  margin-bottom: 13px;
+  margin-top: 3px;
+  outline: none;
+  background-color: rgb(211, 211, 211, 0.2);
+  transition: outline 1s ease;
+}
+
+.user-role-container input:focus,
+.user-desire-company-container input:focus,
+.user-salary-range-container input:focus,
+.user-profile-current-password-container input:focus,
+.user-profile-new-password-container input:focus,
+.user-profile-confirm-new-password-container input:focus {
+  outline: 2px solid lightblue;
+  border: 1px solid lightblue;
+}
+
+.user-profile-password-container {
+  width: 100%;
+  min-height: 300px;
+  background-color: #ffffff;
+  border-radius: 15px;
+  border: 1px solid lightgray;
+}
+
+.user-profile-password-container {
+  margin-top: 30px;
+}
+
+.user-password-upper-container {
+  display: flex;
+  justify-content: start;
+  align-items: start;
+  border-bottom: 1px solid lightgray;
+  width: 100%;
+  padding: 15px;
+}
+
+.user-password-lower-container {
+  padding: 20px;
+}
+
+.save-changes-and-cancel-btn-container {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.save-changes-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 10px;
+  background-color: rgb(0, 0, 255, 0.8);
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.save-changes-btn:hover {
+  transform: translateY(-3px);
+}
+
+.save-changes-btn button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #ffffff;
+}
+
+
+.save-changes-icon {
+  width: 16px;
+  color: #ffffff;
+}
+
+.save-refresh-ccw-icon {
+  animation: spin 2s linear infinite;
+}
+
+.cancel-btn-container button {
+  background-color: none;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  border: 1px solid lightgray;
+  transition: all 0.3s ease;
+}
+
+.cancel-btn-container button:hover {
+  transform: translateY(-3px);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(0deg);
+  }
+  from {
+    transform: rotate(360deg);
+  }
+}

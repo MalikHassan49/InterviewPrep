@@ -27,12 +27,13 @@ function Login() {
         password
       });
       console.log("Login Response: ", response);
-      toast.success("Login Successful");
       if (response?.success) {
         setUser(response.data);
         navigate("/dashboard");
       }
     } catch (error) {
+      // toast.error("Toast Test");
+      toast.error(error?.response?.data?.message || "Invalid credentials");
       console.log(error);
     }
     finally {

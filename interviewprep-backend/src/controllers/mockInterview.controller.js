@@ -253,8 +253,8 @@ const endInterview = asyncHandler(async (req, res) => {
   await interview.save();
 
   const feedback = await generateFeedback(
-    interview._id,
-    req.user._id
+    interview?._id,
+    req.user?._id
   );
 
   const answeredQuestions = interview.answers.length;
@@ -276,4 +276,36 @@ const endInterview = asyncHandler(async (req, res) => {
     )
 });
 
-export { startMockInterview, getInterviewDetails, saveDraftAnswer, nextQuestion, endInterview }
+const practiceAgain = asyncHandler( async(req, res) => {
+  const { interviewId } = req.params;
+
+  const oldInterview = await MockInterview.findOne({
+    _id: interviewId,
+    owner: req.user?._id
+  });
+
+  if (!oldInterview) {
+    throw new ApiError(404, "Interview not found");
+  }
+
+  const newInterview = await MockInterview.create({
+    owner: oldInterview.owner,
+    questionSetId: oldInterview.questionSetId,
+    status: "in-progress",
+    answers: [],
+    currentQuestionIndex: 0
+  });
+
+  return res
+  .status(200)
+  .json(
+    new ApiResponse(
+      200,
+      newInterview,
+      "New interview created successfully"
+    )
+  )
+
+});
+
+export { startMockInterview, getInterviewDetails, saveDraftAnswer, nextQuestion, endInterview, practiceAgain }

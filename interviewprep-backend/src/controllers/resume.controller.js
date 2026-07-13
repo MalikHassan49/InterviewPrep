@@ -1,3 +1,4 @@
+import { Analysis } from "../models/analysis.model.js";
 import { Resume } from "../models/resume.model.js";
 import { ApiError } from "../utils/ApiError.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
@@ -129,6 +130,7 @@ const replaceResume = asyncHandler(async (req, res) => {
     throw new ApiError(400, "Failed to upload file on cloudinary");
   }
 
+
   const deletedFile = await removeFromCloudinary(oldResume.publicId);
 
   if (!deletedFile && deletedFile.result != "ok") {
@@ -143,6 +145,9 @@ const replaceResume = asyncHandler(async (req, res) => {
   oldResume.mimeType = req.file?.mimetype;
 
   const updatedResume = await oldResume.save();
+  const analysis = await Analysis.findOneAndDelete({
+    resumeId: oldResume?._id
+  });
 
   return res
     .status(200)

@@ -41,3 +41,10 @@ export const endInterview = async (interviewId) => {
   );
   return response.data;
 }
+
+export const practiceAgain = async (interviewId) => {
+  const response = await axiosInstance.post(
+    `/api/v1/interview/practice-again/${interviewId}`
+  );
+  return response.data;
+}

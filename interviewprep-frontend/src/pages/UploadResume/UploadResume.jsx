@@ -62,6 +62,7 @@ function UploadResume() {
         setIsReplacing={setIsReplacing}
         setResume={setResume}
         isReplacing={true}
+        setAnalysis={setAnalysis}
       />
     );
   }

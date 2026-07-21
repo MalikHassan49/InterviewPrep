@@ -1,7 +1,10 @@
+import dns from "node:dns";
 import express from "express";
 import { connnectDB } from "./db/db.js";
 import { app } from "./app.js";
 import { env } from "./config/env.js";
+
+dns.setServers(["8.8.8.8"]);
 
 
 connnectDB()

@@ -51,7 +51,7 @@ const createOrUpdateProfile = asyncHandler(async (req, res) => {
   );
 
   await Activity.create({
-    owner: userId,
+    owner: req.user?._id,
     type: "profile_updated",
     title: "Profile Updated",
     description: `${skills.length} skills updated`

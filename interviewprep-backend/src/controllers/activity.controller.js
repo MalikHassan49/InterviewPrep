@@ -9,7 +9,7 @@ const getActivities = asyncHandler(async (req, res) => {
     owner: req.user?._id
   })
     .sort({ createdAt: -1 })
-    .limit(10);
+    .limit(5);
 
   return res
     .status(200)

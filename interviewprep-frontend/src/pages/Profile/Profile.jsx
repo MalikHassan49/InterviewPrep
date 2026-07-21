@@ -118,7 +118,7 @@ function Profile() {
       const response = await updateProfile(profileData);
       console.log("Profile Response: ", response);
     } catch (error) {
-      toast.error(error?.data?.message);
+      toast.error(error?.response?.data?.message);
       console.log(error);
     } finally {
       setProfileUpdate(false);

@@ -21,6 +21,7 @@ import interviewRouter from "./routes/interview.routes.js";
 import feedbackRouter from "./routes/feedback.routes.js";
 import profileRouter from "./routes/profile.routes.js";
 import activityRouter from "./routes/activity.routes.js"
+import { errorMiddleware } from "./middlewares/error.middleware.js";
 
 // declare routes
 app.use("/api/v1/auth", userRouter);
@@ -30,5 +31,7 @@ app.use("/api/v1/interview", interviewRouter);
 app.use("/api/v1/feedback", feedbackRouter);
 app.use("/api/v1/profile", profileRouter);
 app.use("/api/v1/activity", activityRouter);
+
+app.use(errorMiddleware);
 
 export { app }

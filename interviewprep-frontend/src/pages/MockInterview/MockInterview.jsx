@@ -8,6 +8,7 @@ import { endInterview, getInterviewDetails, nextQuestion, saveDraft } from '../.
 import toast from 'react-hot-toast';
 import Loader from '../../components/Loader/Loader';
 import { useNavigate } from 'react-router-dom';
+import { useProfile } from '../../hooks/useProfile';
 
 function MockInterview() {
   const INTERVIEW_DURATION = 600
@@ -21,6 +22,7 @@ function MockInterview() {
   const [timeUp, setTimeUp] = useState(false);
   const navigate = useNavigate();
   const { interviewId } = useParams();
+  const { profile } = useProfile();
 
   const fetchInterviewDetails = async () => {
     try {
@@ -195,7 +197,7 @@ function MockInterview() {
                       <h3>Mock Interview</h3>
                     </div>
                     <div>
-                      <p className='questions-para'>Software Engineer . {interview?.totalQuestions} Questions</p>
+                      <p className='questions-para'>{profile?.profile?.desiredRole} . {interview?.totalQuestions} Questions</p>
                     </div>
                   </div>
                   {/* main heading right container */}
@@ -373,9 +375,9 @@ function MockInterview() {
                 </div>
                 <div className='feedback-report-btn-container'>
                   <button
-                  onClick={() => {
-                    navigate(`/feedback-page/${interviewId}`);
-                  }}
+                    onClick={() => {
+                      navigate(`/feedback-page/${interviewId}`);
+                    }}
                   >
                     View Feedback Report
                   </button>

@@ -159,7 +159,7 @@ function ResumeAnalysis() {
               <div className='ats-circle'
                 style={{
                   background: `conic-gradient(
-                  #10b981 ${analysis.atsScore}%,
+                ${matchStatus.color} ${analysis.atsScore}%,
                   #e5e7eb ${analysis.atsScore}%)`
                 }}
               >

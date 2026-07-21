@@ -8,24 +8,71 @@
 body {
   width: 100%;
   height: 100vh;
-  background: linear-gradient(135deg, #cdb4db, #219ebc);
+  padding: 20px;
 }
 
-.layout-container {
-  padding-top: 100px;
+.hero-logo {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.login-page-main-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.login-page-left-container p {
+  text-align: start;
+}
+
+.functionalities-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.functionality {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.pad-img-container {
+  overflow: hidden;
+  margin-top: -40px;
+}
+
+.pad-img-container img {
+  width: 350px;
+  /* height: 100px; */
+}
+
+.login-page-right-container {
+  margin-top: -80px;
 }
 
 .login-container {
   width: 380px;
+  min-height: 400px;
   margin: 0 auto;
   border: 1px solid #808080;
   border-radius: 20px;
-  background-color: #ffffff;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
   padding: 20px;
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.15);
   /* margin-top: 80px; */
 }
 
-.login-container h2,
+.login-container h3,
 p {
   text-align: center;
 }
@@ -53,6 +100,14 @@ p {
   font-size: 15px;
   border-radius: 8px;
   border: 1px solid #808080;
+  margin-bottom: 10px;
+}
+
+.interview-login-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 10px;
 }
 

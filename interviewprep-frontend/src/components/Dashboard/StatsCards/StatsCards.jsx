@@ -16,8 +16,8 @@ function StatsCards() {
             </div>
           </div>
           <div className='interview-lower-container'>
-            <h2>{profile?.profile?.totalInterviews}</h2>
-            <p>+{profile?.interviewsThisMonth} this month</p>
+            <h2>{profile?.profile?.totalInterviews || 0}</h2>
+            <p>+{profile?.interviewsThisMonth || 0} this month</p>
           </div>
         </div>
         <div className='user-interview-container'>
@@ -29,7 +29,7 @@ function StatsCards() {
           </div>
           <div className='interview-lower-container'>
             <h2>{profile?.analysis?.analyzed}</h2>
-            <p>ATS Score: {profile?.analysis?.atsScore} / 100</p>
+            <p>ATS Score: {profile?.analysis?.atsScore || 0} / 100</p>
           </div>
         </div>
         <div className='user-interview-container'>
@@ -40,7 +40,7 @@ function StatsCards() {
             </div>
           </div>
           <div className='interview-lower-container'>
-            <h2>{profile?.profile?.averageScore}%</h2>
+            <h2>{profile?.profile?.averageScore || 0}%</h2>
             <p>{profile?.profile?.totalInterviews < 2
               ? "No previous session"
               : `${profile?.scoreDifference >= 0

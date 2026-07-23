@@ -1,0 +1,94 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+.features-section-container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 80px 65px 70px 65px;
+    background-color: #ffffff;
+}
+
+.features-section-first-para {
+    color: #4361ee;
+    font-size: 20px;
+}
+
+.features-section-second-para {
+    font-size: 2.8rem;
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+.features-section-third-para {
+    font-size: 20px;
+    color: gray;
+    margin-top: 20px;
+}
+
+.features-card-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-top: 65px;
+}
+
+.feature-card {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: start;
+    gap: 15px;
+    width: 300px;
+    height: 250px;
+    padding: 25px 22px;
+    border: 1px solid lightgray;
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.2);
+}
+
+.feature-card:hover {
+    border: 1px solid lightblue;
+}
+
+.feature-filetext-icon {
+    color: #4361ee;
+    background-color: rgb(67, 97, 238, 0.1);
+    border-radius: 16px 18px;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.feature-filetext-second-icon {
+    color: #9d4edd;
+    background-color: rgb(157, 78, 221, 0.1);
+}
+
+.feature-filetext-third-icon {
+    color: #ff8500;
+    background-color: rgb(255, 133, 0, 0.1);
+}
+
+.feature-filetext-fourth-icon {
+    color: rgb(0, 128, 0, 0.6);
+    background-color: rgb(0, 128, 0, 0.1);
+}
+
+.feature-card p {
+    text-align: start;
+}
+
+.feature-card .resume-analysis-para {
+    font-weight: 600;
+}
+
+.feature-card .upload-resume-para {
+    color: gray;
+    line-height: 25px;
+}

@@ -26,19 +26,23 @@ function RecentActivity() {
 
   return (
     <div>
-      <div className='activities-container'>
-        <div className='activity-container-header'>
-          <h4>Recent Activity</h4>
-          <div className='move-right-btn-container'>
-            <button className='move-right-btn'>View all</button>
-            <ArrowRight />
-          </div>
+      {activities.length === 0 ? (
+        <div className='no-activity-container'>
+          <Clock size={30} />
+          <h3>No recent activity yet</h3>
+          <p>Your recent activities will appear here once you start using InterviewPrep.</p>
         </div>
-        {
-          activities.map((activity) => (
-            <div
-              key={activity._id}
-              className='recent-activity'>
+      ) : (
+        <div className='activities-container'>
+          <div className='activity-container-header'>
+            <h4>Recent Activity</h4>
+            <div className='move-right-btn-container'>
+              <button className='move-right-btn'>View all</button>
+              <ArrowRight />
+            </div>
+          </div>
+          {activities.map((activity) => (
+            <div key={activity._id} className='recent-activity'>
               <div className='recent-activity-left-container'>
                 <div className='clock-container'>
                   <Clock className='first-clock-icon' size={18} />
@@ -50,20 +54,13 @@ function RecentActivity() {
               </div>
               <div>
                 <p className='activity-time-para'>
-                  {
-                    formatDistanceToNow(
-                      new Date(activity.createdAt),
-                      {
-                        addSuffix: true
-                      }
-                    )
-                  }
+                  {formatDistanceToNow(new Date(activity.createdAt), { addSuffix: true })}
                 </p>
               </div>
             </div>
-          ))
-        }
-      </div>
+          ))}
+        </div>
+      )}
     </div>
   )
 }

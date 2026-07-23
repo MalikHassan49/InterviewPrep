@@ -76,8 +76,7 @@ const getProfile = asyncHandler(async (req, res) => {
 
   const profile = await Profile.findOne({ owner });
 
-  const analysis = await Analysis.findOne(
-    { owner }).populate("resumeId", " originalName createdAt");
+  const analysis = await Analysis.findOne({ owner }).populate("resumeId", " originalName createdAt");
 
   if (!profile) {
     throw new ApiError(404, "Profile not found");

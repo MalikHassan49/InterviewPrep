@@ -1,0 +1,99 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    box-sizing: border-box;
+}
+
+.why-interview-prep-container {
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(rgb(248, 250, 252) 0%, rgb(240, 247, 255) 100%);
+    padding: 100px 130px;
+}
+
+.why-us-para {
+    color: #4361ee;
+    font-size: 18px;
+}
+
+.why-interviewprep-para {
+    font-size: 2.7rem;
+    font-weight: 600;
+    margin-top: 25px;
+    margin-bottom: 35px;
+}
+
+.why-us-containers {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 80px;
+}
+
+.why-us-container {
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    gap: 30px;
+    background-color: #ffffff;
+    padding: 24px;
+    padding-right: 80px;
+    min-width: 500px;
+    height: 130px;
+    cursor: pointer;
+    border-radius: 20px;
+    border: 1px solid lightgray;
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1);
+    transition: border 0.3s ease;
+}
+
+.why-us-container:hover {
+    border: 1px solid lightblue;
+}
+
+.why-us-icon-container {
+    color: #4361ee;
+    background-color: rgb(67, 97, 238, 0.1);
+    padding: 12px;
+    border-radius: 18px;
+}
+
+.why-us-icon-inner-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.why-us-content-container p {
+    text-align: start;
+}
+
+.personalized-para {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.specific-resume-para {
+    color: gray;
+    line-height: 23px;
+    word-spacing: 1px;
+}
+
+.zap-icon-container {
+    color: #4ad66d;
+    background-color: rgb(74, 214, 109, 0.1);
+}
+
+.target-icon-container {
+    color: #9d4edd;
+    background-color: rgb(157, 78, 221, 0.1);
+}
+
+.why-us-clock-icon-container {
+    color: #936639;
+    background-color: rgb(147, 102, 57, 0.1);
+}

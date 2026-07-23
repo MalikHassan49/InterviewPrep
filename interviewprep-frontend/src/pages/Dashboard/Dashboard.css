@@ -12,6 +12,7 @@
 main {
   margin-left: 200px;
   width: calc(100% - 200px);
+  min-height: 100vh;
   background-color: whitesmoke;
 }
 

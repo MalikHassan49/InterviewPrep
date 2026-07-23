@@ -1,0 +1,190 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    box-sizing: border-box;
+}
+
+
+.landing-page-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    position: fixed;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 10px;
+    padding-top: 15px;
+    height: 10vh;
+    padding-inline: 60px;
+    background-color: #ffffff;
+    border-bottom: 1px solid lightgray;
+}
+
+.interviewprep-para {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.sparkle-icon-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.interview-logo-icon {
+    border-radius: 12px;
+    padding: 17px;
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    list-style: none;
+    gap: 20px;
+    cursor: pointer;
+    color: rgb(128, 128, 128, 0.8);
+    transition: li 0.3s ease;
+}
+
+.nav-links li {
+    padding: 10px;
+    border-radius: 10px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    cursor: pointer;
+}
+
+.nav-links li:hover {
+    color: #000000;
+    background-color: rgb(128, 128, 128, 0.2);
+}
+
+.credentials-btns {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.sign-in-btn {
+    background-color: #ffffff;
+    border: 1px solid lightgray;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.get-started-btn {
+    color: #ffffff;
+    background-color: #4361ee;
+    padding: 10px 15px;
+    border-radius: 12px;
+    font-size: 18px;
+    border: none;
+    cursor: pointer;
+}
+
+.landing-page-hero-container {
+    height: calc(100vh - 10vh);
+    width: 100%;
+    background: linear-gradient(rgb(240, 247, 255) 0%, rgb(255, 255, 255) 100%);
+    padding: 70px 40px 70px 70px;
+    padding-top: 120px;
+    z-index: 999;
+}
+
+.preparation-logo-container {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    border: 1px solid rgb(67, 97, 238, 0.5);
+    color: #4361ee;
+    background-color: rgb(67, 97, 238, 0.05);
+    padding: 5px 8px;
+    border-radius: 15px;
+    font-size: 15px;
+}
+
+.hero-section-content-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-top: 30px;
+}
+
+.hero-section-left-content-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: start;
+    text-align: start;
+}
+
+.hero-section-first-para {
+    text-align: start;
+    font-weight: 600;
+    font-size: 3.6rem;
+}
+
+.hero-section-second-para {
+    color: gray;
+    text-align: start;
+    font-size: 20px;
+    margin-top: 20px;
+    line-height: 30px;
+}
+
+.hero-section-left-content-btns-container {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.preparing-free-btn {
+    color: #ffffff;
+    background-color: #4361ee;
+    padding: 12px 30px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border: none;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.explore-feature-btn {
+    border: 1px solid lightgray;
+    padding: 12px 20px;
+    font-size: 18px;
+    border-radius: 15px;
+}
+
+.hero-section-left-content-features-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: start;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.circle-check-box-icon {
+    color: rgb(0, 128, 0, 0.6);
+}
+
+.content-feature-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}

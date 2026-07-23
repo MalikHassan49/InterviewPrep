@@ -16,6 +16,7 @@ import QuestionsPage from './pages/QuestionsPage/QuestionsPage'
 import MockInterview from './pages/MockInterview/MockInterview'
 import FeedBack from './pages/FeedBack/FeedBack'
 import Profile from './pages/Profile/Profile'
+import Home from './pages/Home/Home'
 
 function App() {
   const { user, loading } = useAuth();
@@ -26,12 +27,15 @@ function App() {
 
   return (
     <Routes>
-      <Route path='/'
+
+      <Route path='/' element={<Home />} />
+      {/* <Route path='/login'
         element={
           user
             ? <Navigate to="/dashboard" replace />
             : <Navigate to="/login" replace />
-        } />
+        } /> */}
+        {/* Guest Routes */}
       <Route path='/signup'
         element={
           <GuestRoute>
@@ -46,6 +50,7 @@ function App() {
           </GuestRoute>
         }
       />
+      {/* Protected Routes */}
       <Route path='/dashboard'
         element={
           <ProtectedRoute>
@@ -53,7 +58,7 @@ function App() {
           </ProtectedRoute>
         }
       />
-     
+
       <Route path='/upload-resume'
         element={
           <ProtectedRoute>
@@ -62,11 +67,11 @@ function App() {
         }
       />
       <Route path='/resume-analysis'
-      element={
-        <ProtectedRoute>
-          <ResumeAnalysis />
-        </ProtectedRoute>
-      }
+        element={
+          <ProtectedRoute>
+            <ResumeAnalysis />
+          </ProtectedRoute>
+        }
       />
 
       <Route path='/questions-page' element={

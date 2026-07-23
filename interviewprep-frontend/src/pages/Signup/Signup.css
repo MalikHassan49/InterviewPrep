@@ -8,7 +8,8 @@
 body {
   width: 100%;
   height: 100vh;
-  background: linear-gradient(135deg, #cdb4db , #219ebc);
+  background-color: white;
+  /* background: linear-gradient(135deg, #cdb4db , #219ebc); */
 }
 
 

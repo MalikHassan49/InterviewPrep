@@ -6,10 +6,12 @@ import toast from 'react-hot-toast';
 import { logoutUser } from '../../../services/auth.service';
 import { useAuth } from '../../../hooks/useAuth';
 import { useLocation } from "react-router-dom"
+import { useProfile } from '../../../hooks/useProfile';
 
 
 function Sidebar() {
   const { setUser } = useAuth();
+  const { setProfile } = useProfile();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -18,6 +20,7 @@ function Sidebar() {
       const response = await logoutUser();
       console.log("Logout Response: ", response);
       setUser(null);
+      setProfile(null);
       if (response?.success) {
         toast.success("Logout successfully");
         navigate("/login");

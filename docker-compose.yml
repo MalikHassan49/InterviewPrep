@@ -1,0 +1,19 @@
+services:
+  backend:
+    build:
+      context: ./interviewprep-backend
+      dockerfile: Dockerfile
+    image: interviewprep-backend:1.0
+    ports:
+      - "4550:4550"
+    env_file:
+      - ./interviewprep-backend/.env.production
+  frontend:
+    build:
+      context: ./interviewprep-frontend
+      dockerfile: Dockerfile.dev
+    image: interviewprep-frontend:1.0
+    ports:
+      - "5173:5173"
+    env_file:
+      - ./interviewprep-frontend/.env

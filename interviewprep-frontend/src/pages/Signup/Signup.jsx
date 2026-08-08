@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import './Signup.css'
 import { registerUser } from '../../services/auth.service';
 import { useAuth } from '../../hooks/useAuth';
+import { Sparkles } from 'lucide-react';
 
 function Signup() {
   const navigate = useNavigate();
@@ -57,64 +58,72 @@ function Signup() {
   };
 
   return (
-    <form
-      className='signup-container'
-      onSubmit={handleSignUp}
-    >
-      <h2>Create Account</h2>
-      <p>Start your interview prep journey today.</p>
-      <div className='input-container'>
-        <label htmlFor="username">Username</label>
-        <input
-          type="text"
-          value={username}
-          onChange={(e) => {
-            setUsername(e.target.value);
-          }}
-          name='username'
-          placeholder='Username' />
+    <div className='layout-container'>
+      <div className='interview-login-logo'>
+        <div className='logo-icon'>
+          <Sparkles size={18} />
+        </div>
+        <h2>InterviewPrep</h2>
       </div>
-      <div className='email-container'>
-        <label htmlFor="email">Email</label>
-        <input
-          type="email"
-          value={email}
-          onChange={(e) => {
-            setEmail(e.target.value);
-          }}
-          name='email'
-          placeholder='Email' />
-      </div>
-      <div className='password-container'>
-        <label htmlFor="password">Password</label>
-        <input
-          type="password"
-          value={password}
-          onChange={(e) => {
-            setPassword(e.target.value);
-          }}
-          name='password'
-          placeholder='Password'
-        />
-      </div>
-      <div className='confirm-password-container'>
-        <label htmlFor="confirm-password">Confirm Password</label>
-        <input
-          type="password"
-          value={confirmPassword}
-          onChange={(e) => {
-            setConfirmPassword(e.target.value);
-          }}
-          name='confirm-password'
-          placeholder='Confirm Password'
-        />
-      </div>
-      <button
-        type='submit'
-        className='account-btn'
-        disabled={loading}
-      >{loading ? "Creating..." : "Create Account"}</button>
-    </form>
+      <form
+        className='signup-container'
+        onSubmit={handleSignUp}
+      >
+        <h2>Create Account</h2>
+        <p>Start your interview prep journey today.</p>
+        <div className='input-container'>
+          <label htmlFor="username">Username</label>
+          <input
+            type="text"
+            value={username}
+            onChange={(e) => {
+              setUsername(e.target.value);
+            }}
+            name='username'
+            placeholder='Username' />
+        </div>
+        <div className='email-container'>
+          <label htmlFor="email">Email</label>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+            }}
+            name='email'
+            placeholder='Email' />
+        </div>
+        <div className='password-container'>
+          <label htmlFor="password">Password</label>
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => {
+              setPassword(e.target.value);
+            }}
+            name='password'
+            placeholder='Password'
+          />
+        </div>
+        <div className='confirm-password-container'>
+          <label htmlFor="confirm-password">Confirm Password</label>
+          <input
+            type="password"
+            value={confirmPassword}
+            onChange={(e) => {
+              setConfirmPassword(e.target.value);
+            }}
+            name='confirm-password'
+            placeholder='Confirm Password'
+          />
+        </div>
+        <button
+          type='submit'
+          className='account-btn'
+          disabled={loading}
+        >{loading ? "Creating..." : "Create Account"}</button>
+      </form>
+    </div>
   )
 }
 

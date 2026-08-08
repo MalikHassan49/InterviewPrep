@@ -15,12 +15,13 @@ body {
 
 .signup-container {
   width: 380px;
-  margin: 50px auto;
+  margin: auto;
   border: 1px solid #808080;
   border-radius: 20px;
   padding: 20px;
   background-color: white;
-  box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.5);
+  margin-top: 20px;
+  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.2);
 }
 
 .signup-container h2,

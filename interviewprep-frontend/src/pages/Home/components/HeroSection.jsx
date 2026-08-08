@@ -1,9 +1,19 @@
 import '../styles/HeroSection.css'
+import { Link } from "react-router-dom"
 import { ArrowRight, CircleCheck, Sparkles } from "lucide-react"
 
-function HeroSection() {
+function HeroSection({ heroRef, featuresRef, howItWorksRef, whyInterviewPrepRef }) {
+
+    const scrollToSection = (ref) => {
+        ref.current?.scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
     return (
-        <div className="landing-page-container">
+        <div
+            // ref={heroRef}
+            className="landing-page-container">
             <nav className="landing-page-navbar">
                 {/* interviewPrep logo */}
                 <div className='interview-login-logo'>
@@ -17,16 +27,36 @@ function HeroSection() {
                 {/* nav links container */}
                 <div className="nav-links-container">
                     <ul className="nav-links">
-                        <li>Home</li>
-                        <li>Features</li>
-                        <li>How It Works</li>
-                        <li>Why InterviewPrep</li>
+                        <li
+                            onClick={() => {
+                                scrollToSection(heroRef)
+                            }}
+                        >Home</li>
+                        <li
+                            onClick={() => {
+                                scrollToSection(featuresRef)
+                            }}
+                        >Features</li>
+                        <li
+                            onClick={() => {
+                                scrollToSection(howItWorksRef)
+                            }}
+                        >How It Works</li>
+                        <li
+                            onClick={() => {
+                                scrollToSection(whyInterviewPrepRef)
+                            }}
+                        >Why InterviewPrep</li>
                     </ul>
                 </div>
                 {/* btns conatiner */}
                 <div className="credentials-btns">
-                    <button className="sign-in-btn">Sign In</button>
-                    <button className="get-started-btn">Get Started</button>
+                    <Link to="/login">
+                        <button className="sign-in-btn">Sign In</button>
+                    </Link>
+                    <Link to="/signup">
+                        <button className="get-started-btn">Get Started</button>
+                    </Link>
                 </div>
             </nav>
             {/* landing-page-main-container */}

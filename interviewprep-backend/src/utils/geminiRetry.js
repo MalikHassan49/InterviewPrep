@@ -1,6 +1,6 @@
 
 const sleep = (delay) => {
-    new Promise((resolve) => {
+    return new Promise((resolve) => {
         setTimeout(resolve, delay);
     })
 }
@@ -14,17 +14,21 @@ export const generateContentWithRetry = async (ai, request, maxAttempts = 3) => 
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
         try {
             console.log(`Gemini attempt ${attempt}/${maxAttempts}`);
-            const response = await ai.modals.generateContent(request);
 
+            console.log("Before generate content");
+            const response = await ai.models.generateContent(request);
+            console.log("After generate content");
+            console.log("Response: ", response);
             return response;
         } catch (error) {
+            console.log("inside catch");
             const status = error?.status || error?.response?.status;
             console.log(`Gemini attempt ${attempt} failed with status: ${status}`);
 
             // In temporary errors pr he automatic retry karen ge
             const retryableErrors = [429, 500, 502, 503, 504];
 
-            if (!retryableErrors.includes[status]) {
+            if (!retryableErrors.includes(status)) {
                 throw error;
             }
 

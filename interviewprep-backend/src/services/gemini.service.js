@@ -4,6 +4,8 @@ import { cleanAIJSON } from "../utils/aiResponseCleaner.js";
 import { interviewQuestionsSchema } from "../validators/interviewQuestion.validator.js";
 import { generateContentWithRetry } from "../utils/geminiRetry.js";
 
+  console.log("Gemini APi KEY: ", env.GEMINI_API_KEY);
+
 const ai = new GoogleGenAI({
   apiKey: env.GEMINI_API_KEY
 });
@@ -51,13 +53,14 @@ const analyzeResumeWithGemini = async (resumeText) => {
   Return ONLY JSON.
   `;
 
-  const response = generateContentWithRetry(
+  const response = await generateContentWithRetry(
     ai,
     {
       model: "gemini-2.5-flash",
       contents: prompt
     }
   );
+  console.log("Response: ", response);
 
   return response.text;
 };

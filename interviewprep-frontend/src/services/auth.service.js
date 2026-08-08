@@ -29,7 +29,7 @@ export const logoutUser = async () => {
 // get current user
 export const getCurrentUser = async () => {
   const response = await axiosInstance.get(
-    "/api/vi/auth/current-user");
+    "/api/v1/auth/current-user");
   return response.data;
 }
 

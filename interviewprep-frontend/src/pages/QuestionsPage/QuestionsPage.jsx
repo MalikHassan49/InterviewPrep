@@ -234,14 +234,14 @@ function QuestionsPage() {
               </div>
             </div>
             <div className="questions-category-difficult-lower-container">
-              <p>Showing <span className="question-para">{filteredQuestions.length}</span> of {questions?.length} questions</p>
+              <p>Showing <span className="question-para">{filteredQuestions?.length}</span> of {questions?.length} questions</p>
             </div>
           </div>
           {/* questions section */}
           <div className="all-questions-container">
 
             {
-              filteredQuestions.length === 0 ? (
+              filteredQuestions?.length === 0 ? (
                 <div className="empty-questions-state">
                   <h3>No Questions Found</h3>
                   <p>

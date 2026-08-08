@@ -58,6 +58,8 @@
     border: none;
     font-size: 18px;
     font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
 }
 
 .start-interview-sign-in-btn-container {
@@ -72,4 +74,59 @@
     border: 1px solid rgb(211, 211, 211, 0.8);
     font-size: 18px;
     font-weight: 600;
+    cursor: pointer;
+}
+
+.link-btn {
+    text-decoration: none;
+}
+
+.ace-interview-footer-container {
+    border-top: 1px solid lightgray;
+    width: 100%;
+    padding: 50px 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgb(226, 232, 240, 0.4);
+}
+
+.ace-interview-footer-left-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: start;
+    text-align: start;
+}
+
+.ace-interview-footer-list {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    color: gray;
+    cursor: pointer;
+}
+
+.ace-interview-para {
+    text-align: start;
+    color: gray;
+    line-height: 25px;
+}
+
+.alrights-container {
+    border-top: 1px solid lightgray;
+    width: 100%;
+    padding: 30px 70px 50px 70px;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    background-color: rgb(226, 232, 240, 0.4);
+    color: gray;
+}
+
+.alrights-container p {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
 }

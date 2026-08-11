@@ -4,6 +4,9 @@ services:
     env_file:
       - ./interviewprep-backend/.env.production
   frontend:
-    image: hassanraza12/interviewprep-frontend:1.2
+    image: hassanraza12/interviewprep-frontend:1.5
     ports:
       - "80:80"
+      - "443:443"
+    volumes:
+      - /etc/letsencrypt:/etc/letsencrypt/ro

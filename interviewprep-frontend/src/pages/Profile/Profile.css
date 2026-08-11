@@ -263,18 +263,39 @@ form {
   color: gray;
 }
 
-.form-username-container, 
-.form-email-phone-container,
-.form-city-job-container {
+.form-username-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 30px;
 }
 
+.form-city-job-container label {
+  display: block;
+}
+
+.form-city-job-container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 82px;
+}
+
+.form-email-phone-container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 82px;
+}
+
 .form-email-phone-container,
 .form-city-job-container {
   margin-top: 10px;
+}
+
+.form-email-container label,
+.form-phone-container label {
+  display: block;
 }
 
 .first-name-container input,
@@ -596,6 +617,7 @@ label {
   to {
     transform: rotate(0deg);
   }
+
   from {
     transform: rotate(360deg);
   }

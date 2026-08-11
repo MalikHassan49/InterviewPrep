@@ -28,8 +28,8 @@ function RecentActivity() {
     <div>
       {activities.length === 0 ? (
         <div className='no-activity-container'>
-          <Clock size={30} />
-          <h3>No recent activity yet</h3>
+          {/* <Clock size={30} /> */}
+          <h2>No recent activity yet</h2>
           <p>Your recent activities will appear here once you start using InterviewPrep.</p>
         </div>
       ) : (

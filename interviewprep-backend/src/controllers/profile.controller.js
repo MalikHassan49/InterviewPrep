@@ -54,7 +54,7 @@ const createOrUpdateProfile = asyncHandler(async (req, res) => {
     owner: req.user?._id,
     type: "profile_updated",
     title: "Profile Updated",
-    description: `${skills.length} skills updated`
+    description: `${skills?.length} skills updated`
   });
 
   return res
@@ -79,7 +79,19 @@ const getProfile = asyncHandler(async (req, res) => {
   const analysis = await Analysis.findOne({ owner }).populate("resumeId", " originalName createdAt");
 
   if (!profile) {
-    throw new ApiError(404, "Profile not found");
+   profile = await Profile.create({
+      owner,
+      firstName: "",
+      lastName: "",
+      phone: "",
+      location: "",
+      jobTitle: "",
+      professionalSummary: "",
+      skills: [],
+      desiredRole: "",
+      targetCompanies: "",
+      expectedSalaryRange: ""
+   });
   }
 
   // interview this month

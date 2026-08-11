@@ -51,7 +51,7 @@ function QuestionsPage() {
 
   useEffect(() => {
     fetchProfile();
-  });
+  }, []);
 
   if (loading) {
     return <Loader />;
@@ -248,7 +248,7 @@ function QuestionsPage() {
                     Generate interview questions by analyzing your resume first.
                   </p>
                 </div>
-              ) : (filteredQuestions.map((question, index) => (
+              ) : (filteredQuestions?.map((question, index) => (
                 <div
                   key={index}
                   className="question">

@@ -152,11 +152,11 @@ function Profile() {
                 <div className='user-email-and-city-conatiner'>
                   <div className='user-mail-container'>
                     <Mail className='mail-icon' />
-                    {profile?.email}
+                    {profile?.email || "abc@gmail.com"}
                   </div>
                   <div className='user-city-container'>
                     <MapPin className='mappin-icon' />
-                    <p>{profile?.profile?.location}</p>
+                    <p>{profile?.profile?.location || "Pakistan"}</p>
                   </div>
                 </div>
               </div>
@@ -178,7 +178,7 @@ function Profile() {
                   <div>
                     <p className='resume-upload-date'>Uploaded {
                       new Date(profile?.resume?.uploadedAt).toLocaleString()
-                    } . ATS Score {profile?.analysis?.atsScore}/100</p>
+                    } . ATS Score {profile?.analysis?.atsScore || 0}/100</p>
                   </div>
                 </div>
               </div>

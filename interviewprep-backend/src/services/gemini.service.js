@@ -4,7 +4,7 @@ import { cleanAIJSON } from "../utils/aiResponseCleaner.js";
 import { interviewQuestionsSchema } from "../validators/interviewQuestion.validator.js";
 import { generateContentWithRetry } from "../utils/geminiRetry.js";
 
-  console.log("Gemini APi KEY: ", env.GEMINI_API_KEY);
+console.log("Gemini APi KEY: ", env.GEMINI_API_KEY);
 
 const ai = new GoogleGenAI({
   apiKey: env.GEMINI_API_KEY
@@ -107,10 +107,13 @@ const generateInterviewQuestions = async (analysis) => {
   RETURN JSON only.
   `
 
-  const response = await ai.models.generateContent({
-    model: "gemini-2.5-flash",
-    contents: prompt
-  });
+  const response = await generateContentWithRetry(
+    ai,
+    {
+      model: "gemini-2.5-flash",
+      contents: prompt
+    }
+  );
 
   const rawString = response.text;
 
@@ -176,10 +179,13 @@ const generateInterviewFeedback = async (interviewContent) => {
   }
   `;
 
-  const response = await ai.models.generateContent({
-    model: "gemini-2.5-flash",
-    contents: prompt
-  });
+  const response = await generateContentWithRetry(
+    ai,
+    {
+      model: "gemini-2.5-flash",
+      contents: prompt
+    }
+  );
 
   const rawString = response.text;
 

@@ -114,9 +114,14 @@ function Profile() {
         targetCompanies,
         expectedSalaryRange: salaryRange
       };
+
       setProfileUpdate(true);
+
       const response = await updateProfile(profileData);
       console.log("Profile Response: ", response);
+      // get latest profile from backend
+      await fetchProfile();
+      toast.success("Profile updated successfully");
     } catch (error) {
       toast.error(error?.response?.data?.message);
       console.log(error);

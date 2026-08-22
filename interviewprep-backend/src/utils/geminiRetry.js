@@ -22,6 +22,8 @@ export const generateContentWithRetry = async (ai, request, maxAttempts = 3) => 
             return response;
         } catch (error) {
             console.log("inside catch");
+            console.log("Full gemini error:");
+            console.log(error);
             const status = error?.status || error?.response?.status;
             console.log(`Gemini attempt ${attempt} failed with status: ${status}`);
 

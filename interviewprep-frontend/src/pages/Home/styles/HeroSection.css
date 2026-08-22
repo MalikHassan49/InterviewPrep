@@ -188,3 +188,173 @@
     align-items: center;
     gap: 10px;
 }
+
+@media screen and (max-width: 600px) {
+    .landing-page-navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-align: center;
+        position: fixed;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        padding: 10px;
+        padding-top: 15px;
+        height: 10vh;
+        padding-inline: 60px;
+        background-color: #ffffff;
+        border-bottom: 1px solid lightgray;
+    }
+
+    .interview-login-logo {
+        margin-left: -40px;
+    }
+
+    .interviewprep-para {
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .sparkle-icon-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .interview-logo-icon {
+        border-radius: 12px;
+        padding: 17px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .nav-links li {
+        padding: 10px;
+        border-radius: 10px;
+        transition: background-color 0.3s ease, color 0.3s ease;
+        cursor: pointer;
+    }
+
+    .nav-links li:hover {
+        color: #000000;
+        background-color: rgb(128, 128, 128, 0.2);
+    }
+
+    .credentials-btns {
+        display: none;
+    }
+
+    .sign-in-btn {
+        background-color: #ffffff;
+        border: 1px solid lightgray;
+        padding: 10px 16px;
+        border-radius: 12px;
+        font-size: 18px;
+        cursor: pointer;
+    }
+
+    .get-started-btn {
+        color: #ffffff;
+        background-color: #4361ee;
+        padding: 10px 15px;
+        border-radius: 12px;
+        font-size: 18px;
+        border: none;
+        cursor: pointer;
+    }
+
+    .landing-page-hero-container {
+        height: calc(100vh - 10vh);
+        width: 100%;
+        background: linear-gradient(rgb(240, 247, 255) 0%, rgb(255, 255, 255) 100%);
+        padding: 70px 40px 70px 70px;
+        padding-top: 120px;
+        z-index: 999;
+    }
+
+    .preparation-logo-container {
+        display: flex;
+        justify-content: start;
+        align-items: center;
+        gap: 10px;
+        width: fit-content;
+        border: 1px solid rgb(67, 97, 238, 0.5);
+        color: #4361ee;
+        background-color: rgb(67, 97, 238, 0.05);
+        padding: 5px 8px;
+        border-radius: 15px;
+        font-size: 15px;
+    }
+
+    .hero-section-content-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        margin-top: 30px;
+    }
+
+    .hero-section-left-content-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: start;
+        align-items: start;
+        text-align: start;
+    }
+
+    .hero-section-first-para {
+        text-align: start;
+        font-size: 2.0rem;
+    }
+
+    .hero-section-first-para br {
+        display: none;
+    }
+
+    .hero-section-second-para {
+        color: gray;
+        text-align: start;
+        font-size: 16px;
+    }
+
+    .hero-section-second-para br {
+        display: none;
+    }
+
+    .hero-section-left-content-btns-container {
+        display: flex;
+        flex-direction: column;
+        font-size: 15px;
+    }
+
+    .preparing-free-btn {
+        width: 300px;
+        font-size: 16px;
+    }
+
+    .explore-feature-btn {
+        width: 300px;
+    }
+
+    .hero-section-left-content-features-container {
+        display: flex;
+        justify-content: center;
+        flex-direction: row;
+        flex-wrap: wrap;
+        font-size: 15px;
+    }
+
+    .circle-check-box-icon {
+        color: rgb(0, 128, 0, 0.6);
+        width: 16px;
+    }
+
+    .content-feature-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+    }
+}

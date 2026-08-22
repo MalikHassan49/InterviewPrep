@@ -56,7 +56,7 @@ const analyzeResumeWithGemini = async (resumeText) => {
   const response = await generateContentWithRetry(
     ai,
     {
-      model: "gemini-2.5-flash",
+      model: "gemini-3.6-flash",
       contents: prompt
     }
   );
@@ -110,7 +110,7 @@ const generateInterviewQuestions = async (analysis) => {
   const response = await generateContentWithRetry(
     ai,
     {
-      model: "gemini-2.5-flash",
+      model: "gemini-3.6-flash",
       contents: prompt
     }
   );
@@ -182,7 +182,7 @@ const generateInterviewFeedback = async (interviewContent) => {
   const response = await generateContentWithRetry(
     ai,
     {
-      model: "gemini-2.5-flash",
+      model: "gemini-3.6-flash",
       contents: prompt
     }
   );

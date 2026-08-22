@@ -130,3 +130,131 @@
     align-items: center;
     gap: 5px;
 }
+
+@media screen and (max-width: 600px) {
+    .ace-interview-container {
+        width: 100%;
+        min-height: 100vh;
+        background-color: #ffffff;
+        padding: 100px;
+        display: flex;
+        align-items: start;
+        justify-content: center;
+    }
+
+    .start-interview-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 500px;
+        padding: 80px;
+        align-items: center;
+        text-align: center;
+        gap: 25px;
+        background-color: #4361ee;
+        border-radius: 25px;
+    }
+
+    .ace-next-interview-para {
+        color: #ffffff;
+        font-size: 2.7rem;
+        font-weight: 600;
+    }
+
+    .start-preparing-para {
+        color: #ffffff;
+        font-size: 22px;
+    }
+
+    .start-interview-btns-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .get-started-free-btn-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        color: #4361ee;
+        background-color: #ffffff;
+        padding: 14px 26px;
+        border-radius: 15px;
+        border: none;
+        font-size: 18px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .start-interview-sign-in-btn-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        color: #ffffff;
+        background-color: transparent;
+        padding: 14px 26px;
+        border-radius: 15px;
+        border: 1px solid rgb(211, 211, 211, 0.8);
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .link-btn {
+        text-decoration: none;
+    }
+
+    .ace-interview-footer-container {
+        border-top: 1px solid lightgray;
+        width: 100%;
+        padding: 50px 70px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: rgb(226, 232, 240, 0.4);
+    }
+
+    .ace-interview-footer-left-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: start;
+        align-items: start;
+        text-align: start;
+    }
+
+    .ace-interview-footer-list {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+        color: gray;
+        cursor: pointer;
+    }
+
+    .ace-interview-para {
+        text-align: start;
+        color: gray;
+        line-height: 25px;
+    }
+
+    .alrights-container {
+        border-top: 1px solid lightgray;
+        width: 100%;
+        padding: 30px 70px 50px 70px;
+        display: flex;
+        justify-content: start;
+        align-items: center;
+        background-color: rgb(226, 232, 240, 0.4);
+        color: gray;
+    }
+
+    .alrights-container p {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+    }
+}

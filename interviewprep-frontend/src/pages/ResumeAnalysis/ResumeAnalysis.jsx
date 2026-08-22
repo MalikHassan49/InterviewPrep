@@ -252,9 +252,10 @@ function ResumeAnalysis() {
                   {
                     analysis.areasToImprove.map(
                       (improvement, index) => (
-                        <div className='improvement-point'>
+                        <div
+                          key={index}
+                          className='improvement-point'>
                           <div
-                            key={index}
                             className='improvement-icon-container'>
                             <Dot className='improvement-dot-icon' />
                           </div>
@@ -306,7 +307,9 @@ function ResumeAnalysis() {
                 {
                   analysis.recommendations.map(
                     (recommendation, index) => (
-                      <div className='recommendation'>
+                      <div 
+                      key={index}
+                      className='recommendation'>
                         <div className='recommendation-point-container'>
                           <p className='point'>
                             {index + 1}

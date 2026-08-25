@@ -142,3 +142,12 @@ p {
   margin-left: 5px;
   text-decoration: none;
 }
+
+@media (max-width: 768px) {
+  .layout-container { padding: 28px 16px; }
+  .login-page-main-container { justify-content: center; flex-direction: column; gap: 24px; }
+  .login-page-left-container { max-width: 380px; }
+  .pad-img-container { display: none; }
+  .login-page-right-container { margin-top: 0; width: 100%; }
+  .login-container { width: 100%; max-width: 380px; }
+}

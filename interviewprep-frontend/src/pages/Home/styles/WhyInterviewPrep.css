@@ -97,3 +97,13 @@
     color: #936639;
     background-color: rgb(147, 102, 57, 0.1);
 }
+
+@media (max-width: 768px) {
+  .why-interview-prep-container { height: auto; min-height: 0; padding: 56px 20px; }
+  .why-interviewprep-para { font-size: clamp(2rem, 8vw, 2.7rem); }
+  .why-us-containers { margin-top: 40px; }
+  .why-us-container { width: 100%; min-width: 0; height: auto; min-height: 130px; padding: 20px; }
+  .specific-resume-para br { display: none; }
+}
+
+@media (max-width: 420px) { .why-us-container { gap: 16px; } }

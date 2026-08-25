@@ -258,3 +258,17 @@
         gap: 5px;
     }
 }
+
+@media screen and (max-width: 768px) {
+  .ace-interview-container { min-height: 0; padding: 56px 20px; }
+  .start-interview-container { min-width: 0; width: 100%; padding: 40px 20px; }
+  .ace-next-interview-para { font-size: clamp(2rem, 8vw, 2.7rem); }
+  .start-preparing-para { font-size: 17px; }
+  .start-preparing-para br { display: none; }
+  .start-interview-btns-container { width: 100%; flex-direction: column; gap: 12px; }
+  .link-btn { width: 100%; }
+  .get-started-free-btn-container, .start-interview-sign-in-btn-container { width: 100%; }
+  .ace-interview-footer-container { padding: 32px 20px; align-items: flex-start; flex-direction: column; gap: 24px; }
+  .ace-interview-footer-list { flex-wrap: wrap; gap: 14px; }
+  .alrights-container { padding: 22px 20px 32px; }
+}

@@ -85,3 +85,14 @@
     font-size: 16px;
     line-height: 23px;
 }
+
+@media (max-width: 768px) {
+  .how-it-works-container { height: auto; min-height: 0; padding: 56px 20px; }
+  .interview-ready-para { font-size: clamp(2rem, 8vw, 2.8rem); }
+  .processes-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 20px; margin-top: 40px; }
+  .processes-container::before { display: none; }
+  .process-container { text-align: center; }
+  .pdf-parse-para br { display: none; }
+}
+
+@media (max-width: 480px) { .processes-container { grid-template-columns: 1fr; } }

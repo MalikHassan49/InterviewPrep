@@ -45,3 +45,10 @@ h1 {
 .welcome-container-item p {
   font-size: 15px;
 }
+
+@media (max-width: 600px) {
+  .welcome-container { padding: 18px; }
+  .welcome-upper-container h1 { font-size: 1.5rem; }
+  .welcome-lower-container { flex-wrap: wrap; gap: 8px; }
+  .welcome-container-item { flex: 1 1 140px; }
+}

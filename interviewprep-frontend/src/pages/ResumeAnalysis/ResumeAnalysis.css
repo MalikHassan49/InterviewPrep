@@ -9,6 +9,12 @@
   display: flex;
 }
 
+.resume-analysis-container > main {
+  margin-left: 200px;
+  width: calc(100% - 200px);
+  min-width: 0;
+}
+
 .resume-analysis-section {
   padding: 32px;
   margin-top: 70px;
@@ -572,4 +578,26 @@
   from {
     transform: rotate(360deg);
   }
+}
+
+@media (max-width: 900px) {
+  .resume-analysis-container > main { margin-left: 0; width: 100%; }
+  .resume-analysis-section { padding: 20px; margin-top: 64px; }
+  .resume-analysis-main-heading-container { width: 100%; flex-wrap: wrap; gap: 14px; }
+  .resume-analysis-btns { flex-wrap: wrap; }
+  .resume-analysis-credentials-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ats-score-card, .keyword-match-card, .missing-keyword-card { width: 100%; }
+  .strengths-improvements-container { gap: 20px; }
+  .strengths-container, .improvements-container { width: calc(50% - 10px); }
+  .missing-keywords-container, .recommendations-container { width: 100%; max-width: 820px; }
+}
+
+@media (max-width: 600px) {
+  .resume-analysis-section { padding: 16px; }
+  .resume-analysis-main-heading-container, .resume-analysis-btns, .pdf-name-date-container { align-items: flex-start; flex-direction: column; }
+  .resume-analysis-credentials-container { grid-template-columns: 1fr; gap: 16px; margin-top: 20px; }
+  .strengths-improvements-container { flex-direction: column; margin-top: 28px; }
+  .strengths-container, .improvements-container { width: 100%; }
+  .missing-keywords-container, .recommendations-container { margin-top: 24px; }
+  .mising-keyword-lower-container { padding-right: 16px; }
 }

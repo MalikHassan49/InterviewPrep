@@ -183,3 +183,15 @@
         line-height: 25px;
     }
 }
+
+@media screen and (max-width: 768px) {
+  .features-section-container { min-height: 0; padding: 56px 20px; }
+  .features-section-second-para { font-size: clamp(2rem, 8vw, 2.8rem); }
+  .features-section-third-para { font-size: 16px; }
+  .features-card-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 36px; }
+  .feature-card { width: 100%; height: auto; min-height: 230px; }
+}
+
+@media screen and (max-width: 520px) {
+  .features-card-container { grid-template-columns: 1fr; }
+}

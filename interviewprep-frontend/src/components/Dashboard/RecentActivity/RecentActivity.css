@@ -129,3 +129,13 @@
 .no-activity-container h2 {
   margin-bottom: 10px;
 }
+
+@media (max-width: 600px) {
+  .activity-container-header, .recent-activity { align-items: flex-start; }
+  .recent-activity { gap: 10px; flex-direction: column; }
+  .recent-activity-left-container { min-width: 0; }
+  .activity-content { min-width: 0; }
+  .main-heading, .sub-heading { overflow-wrap: anywhere; }
+  .no-activity-container { padding: 24px 16px; text-align: center; }
+  .no-activity-container h2 { font-size: 1.25rem; }
+}

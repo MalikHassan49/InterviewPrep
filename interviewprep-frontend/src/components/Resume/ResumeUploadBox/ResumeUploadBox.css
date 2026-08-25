@@ -9,6 +9,12 @@
   display: flex;
 }
 
+.upload-resume-container > main {
+  margin-left: 200px;
+  width: calc(100% - 200px);
+  min-width: 0;
+}
+
 .upload-resume-section {
   padding: 25px;
   margin-top: 70px;
@@ -172,4 +178,12 @@
 .drag-active {
   border-color: #4361ee;
   background-color: #f5f8ff;
+}
+
+@media (max-width: 768px) {
+  .upload-resume-container > main { margin-left: 0; width: 100%; }
+  .upload-resume-section { padding: 16px; margin-top: 64px; }
+  .select-file-container { width: 100%; max-width: 600px; min-height: 0; }
+  .select-file { margin: 16px; padding: 28px 16px; }
+  .upload-btn-container { margin: 16px; }
 }

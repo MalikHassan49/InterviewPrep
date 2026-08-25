@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import './Sidebar.css'
-import { Sparkles, User, FileText, LayoutDashboard, Upload, Video, ChartColumn, MessageSquare, LogOut } from 'lucide-react';
+import { Sparkles, User, FileText, LayoutDashboard, Upload, Video, ChartColumn, MessageSquare, LogOut, Menu, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { logoutUser } from '../../../services/auth.service';
@@ -10,6 +10,7 @@ import { useProfile } from '../../../hooks/useProfile';
 
 
 function Sidebar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
   const { setUser } = useAuth();
   const { setProfile } = useProfile();
   const navigate = useNavigate();
@@ -33,7 +34,17 @@ function Sidebar() {
 
   return (
     <>
-      <aside>
+      <button
+        className='mobile-nav-toggle'
+        type='button'
+        aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+        aria-expanded={mobileOpen}
+        onClick={() => setMobileOpen((isOpen) => !isOpen)}
+      >
+        {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+      </button>
+      {mobileOpen && <button className='mobile-nav-backdrop' type='button' aria-label='Close navigation menu' onClick={() => setMobileOpen(false)} />}
+      <aside className={mobileOpen ? 'mobile-open' : ''}>
         <div className='interviewprep-logo'>
           <div className='logo-icon'>
             <Sparkles size={18} />
@@ -49,6 +60,7 @@ function Sidebar() {
             `}
             onClick={() => {
               navigate("/dashboard");
+              setMobileOpen(false);
             }}
           >
             <LayoutDashboard className='dashboard-icon' size={16} />
@@ -61,6 +73,7 @@ function Sidebar() {
             }`}
             onClick={() => {
               navigate("/upload-resume")
+              setMobileOpen(false);
             }}
           >
             <Upload className='upload-icon' size={16} />
@@ -73,6 +86,7 @@ function Sidebar() {
             }`}
             onClick={() => {
               navigate("/resume-analysis");
+              setMobileOpen(false);
             }}
           >
             <FileText className='filetext-icon' size={15} />
@@ -84,6 +98,7 @@ function Sidebar() {
             }`}
             onClick={() => {
               navigate("/questions-page");
+              setMobileOpen(false);
             }}
           >
             <MessageSquare className='message-square-icon' size={15} />
@@ -114,6 +129,7 @@ function Sidebar() {
             }`}
             onClick={() => {
               navigate("/profile");
+              setMobileOpen(false);
             }}
           >
             <User className='user-profile-icon' size={15} />

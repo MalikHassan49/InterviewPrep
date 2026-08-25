@@ -1,8 +1,10 @@
 import '../styles/HeroSection.css'
 import { Link } from "react-router-dom"
-import { ArrowRight, CircleCheck, Sparkles } from "lucide-react"
+import { useState } from "react";
+import { ArrowRight, CircleCheck, Menu, Sparkles, X } from "lucide-react"
 
 function HeroSection({ heroRef, featuresRef, howItWorksRef, whyInterviewPrepRef }) {
+    const [menuOpen, setMenuOpen] = useState(false);
 
     const scrollToSection = (ref) => {
         ref.current?.scrollIntoView({
@@ -26,27 +28,32 @@ function HeroSection({ heroRef, featuresRef, howItWorksRef, whyInterviewPrepRef 
                 </div>
                 {/* nav links container */}
                 <div className="nav-links-container">
-                    <ul className="nav-links">
+                    <button className="landing-menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen((isOpen) => !isOpen)}>
+                        {menuOpen ? <X size={22} /> : <Menu size={22} />}
+                    </button>
+                    <ul className={`nav-links ${menuOpen ? 'mobile-open' : ''}`}>
                         <li
                             onClick={() => {
-                                scrollToSection(heroRef)
-                            }}
-                        >Home</li>
+                                scrollToSection(heroRef);
+                                setMenuOpen(false);
+                            }}>Home</li>
                         <li
                             onClick={() => {
-                                scrollToSection(featuresRef)
-                            }}
-                        >Features</li>
+                                scrollToSection(featuresRef);
+                                setMenuOpen(false);
+                            }}>Features</li>
                         <li
                             onClick={() => {
-                                scrollToSection(howItWorksRef)
-                            }}
-                        >How It Works</li>
+                                scrollToSection(howItWorksRef);
+                                setMenuOpen(false);
+                            }}>How It Works</li>
                         <li
                             onClick={() => {
-                                scrollToSection(whyInterviewPrepRef)
-                            }}
-                        >Why InterviewPrep</li>
+                                scrollToSection(whyInterviewPrepRef);
+                                setMenuOpen(false);
+                            }}>Why InterviewPrep</li>
+                        <li className="mobile-auth-links"><Link to="/login">Sign In</Link></li>
+                        <li className="mobile-auth-links"><Link to="/signup">Get Started</Link></li>
                     </ul>
                 </div>
                 {/* btns conatiner */}

@@ -9,6 +9,12 @@
   display: flex;
 }
 
+.resume-card-container > main {
+  margin-left: 200px;
+  width: calc(100% - 200px);
+  min-width: 0;
+}
+
 .resume-card-section {
   padding: 25px;
   margin-top: 70px;
@@ -262,4 +268,19 @@
   to {
     transform: rotate(360deg);
   }
+}
+
+@media (max-width: 768px) {
+  .resume-card-container > main { margin-left: 0; width: 100%; }
+  .resume-card-section { padding: 16px; margin-top: 64px; }
+  .user-resume-credentials-container, .analyze-resume-container { width: 100%; max-width: 600px; }
+  .resume-credentials { width: auto; margin: 16px; }
+  .btns-container { flex-wrap: wrap; justify-content: flex-start; margin: 16px; gap: 8px; }
+  .delete-btn { margin-left: 0; }
+  .analyze-resume-container { margin: 20px 0 24px; padding: 18px; }
+}
+
+@media (max-width: 420px) {
+  .user-resume-container { align-items: flex-start; gap: 8px; flex-direction: column; }
+  .resume-credentials { align-items: flex-start; }
 }

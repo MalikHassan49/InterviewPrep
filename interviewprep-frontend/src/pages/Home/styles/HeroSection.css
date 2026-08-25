@@ -358,3 +358,26 @@
         gap: 10px;
     }
 }
+
+.landing-menu-toggle, .mobile-auth-links { display: none; }
+
+@media screen and (max-width: 768px) {
+  .landing-page-navbar { height: 64px; padding: 8px 16px; }
+  .landing-page-navbar .interview-login-logo { margin: 0; }
+  .interview-logo-icon { padding: 10px; }
+  .interviewprep-para { font-size: 18px; }
+  .landing-menu-toggle { display: flex; align-items: center; justify-content: center; border: 1px solid lightgray; border-radius: 9px; padding: 7px; color: #4361ee; background: #fff; cursor: pointer; }
+  .nav-links { display: none; }
+  .nav-links.mobile-open { display: flex; position: fixed; top: 64px; left: 0; right: 0; z-index: 1001; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 16px 16px; background: #fff; border-bottom: 1px solid lightgray; box-shadow: 0 8px 12px rgba(0,0,0,.08); }
+  .nav-links.mobile-open li { text-align: left; }
+  .mobile-auth-links { display: block; }
+  .mobile-auth-links a { color: inherit; text-decoration: none; }
+  .credentials-btns { display: none; }
+  .landing-page-hero-container { height: auto; min-height: calc(100dvh - 64px); padding: 96px 20px 48px; }
+  .hero-section-content-container { margin-top: 22px; }
+  .hero-section-first-para { font-size: clamp(2rem, 9vw, 3rem); overflow-wrap: anywhere; }
+  .hero-section-second-para { font-size: 16px; line-height: 1.55; }
+  .hero-section-left-content-btns-container { width: 100%; flex-direction: column; align-items: stretch; }
+  .preparing-free-btn, .explore-feature-btn { width: 100%; max-width: 360px; justify-content: center; }
+  .hero-section-left-content-features-container { flex-direction: row; flex-wrap: wrap; }
+}

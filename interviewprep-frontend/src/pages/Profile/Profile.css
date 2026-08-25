@@ -9,7 +9,7 @@
   display: flex;
 }
 
-main {
+.profile-container > main {
   margin-left: 200px;
   width: calc(100% - 200px);
   background-color: whitesmoke;
@@ -243,7 +243,7 @@ main {
   margin-top: 30px;
 }
 
-form {
+.user-form-container form {
   padding: 25px;
   overflow: hidden;
 }
@@ -338,7 +338,7 @@ form {
   outline: 2px solid lightblue;
 }
 
-label {
+.profile-section label {
   font-size: 12px;
   font-weight: 600;
   color: gray;
@@ -621,4 +621,23 @@ label {
   from {
     transform: rotate(360deg);
   }
+}
+
+@media (max-width: 768px) {
+  .profile-container > main { margin-left: 0; width: 100%; }
+  .profile-section { width: 100%; padding: 16px; margin-top: 64px; }
+  .user-info-container, .user-profile-resume-lower-container { align-items: flex-start; flex-wrap: wrap; gap: 12px; }
+  .user-profile-resume-lower-container { margin: 16px; }
+  .form-username-container, .form-city-job-container, .form-email-phone-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .form-city-job-container, .form-email-phone-container { margin-top: 12px; }
+  .first-name-container input, .second-name-container input, .form-email-container input, .form-phone-container input, .form-city-container input, .form-job-container input { width: 100%; }
+  .skill-input-container { flex: 1 1 180px; }
+  .skill-input-container input { width: 100%; }
+}
+
+@media (max-width: 500px) {
+  .user-info-left-container, .user-email-and-city-conatiner { align-items: flex-start; flex-wrap: wrap; }
+  .form-username-container, .form-city-job-container, .form-email-phone-container { grid-template-columns: 1fr; }
+  .add-skill-container, .save-changes-and-cancel-btn-container { flex-wrap: wrap; gap: 10px; }
+  .add-cancel-btn-container { width: 100%; justify-content: flex-start; }
 }

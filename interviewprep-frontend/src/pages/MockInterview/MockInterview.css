@@ -9,6 +9,12 @@
   display: flex;
 }
 
+.mock-interview-container > main {
+  margin-left: 200px;
+  width: calc(100% - 200px);
+  min-width: 0;
+}
+
 .mock-interview-section {
   padding: 32px;
   margin-top: 70px;
@@ -469,4 +475,19 @@
 .interview-complete-screen p {
   color: rgb(95, 94, 94);
   font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .mock-interview-container > main { margin-left: 0; width: 100%; }
+  .mock-interview-section { width: 100%; padding: 16px; margin-top: 64px; }
+  .mock-interview-main-heading-container, .interview-paused-container, .question-complete-inner-container, .current-question-upper-container, .answer-upper-container { align-items: flex-start; flex-wrap: wrap; gap: 10px; }
+  .main-heading-right-container, .answer-btns-container { flex-wrap: wrap; }
+}
+
+@media (max-width: 480px) {
+  .interview-paused-container { height: auto; flex-direction: column; }
+  .question-complete-inner-container { flex-direction: column; }
+  .current-question-upper-container { flex-direction: column; }
+  .answer-btns-container { padding: 16px; margin-top: -10px; gap: 10px; }
+  .next-question-btn, .save-draft-btn { flex: 1 1 130px; }
 }

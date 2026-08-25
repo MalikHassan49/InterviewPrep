@@ -44,3 +44,14 @@ header {
   border: none;
   background-color: #4361ee;
 }
+
+@media (max-width: 768px) {
+  header {
+    left: 0;
+    width: 100%;
+    padding-inline: 60px 14px;
+  }
+
+  .header-credentials-container .email { display: none; }
+  .header-credentials-container .username { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}

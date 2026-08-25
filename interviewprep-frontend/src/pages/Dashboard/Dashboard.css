@@ -9,11 +9,16 @@
   display: flex;
 }
 
-main {
+.dashboard-container > main {
   margin-left: 200px;
   width: calc(100% - 200px);
   min-height: 100vh;
   background-color: whitesmoke;
+}
+
+@media (max-width: 768px) {
+  .dashboard-container > main { margin-left: 0; width: 100%; }
+  .dashboard-welcome-section { padding: 16px; margin-top: 64px; }
 }
 
 .dashboard-welcome-section {

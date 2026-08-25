@@ -9,6 +9,12 @@
   display: flex;
 }
 
+.questions-container > main {
+  margin-left: 200px;
+  width: calc(100% - 200px);
+  min-width: 0;
+}
+
 .questions-section {
   padding: 32px;
   margin-top: 70px;
@@ -321,4 +327,20 @@
   from {
     transform: rotate(360deg);
   }
+}
+
+@media (max-width: 768px) {
+  .questions-container > main { margin-left: 0; width: 100%; }
+  .questions-section { width: 100%; padding: 16px; margin-top: 64px; }
+  .questions-main-heading-container { align-items: flex-start; flex-wrap: wrap; gap: 12px; }
+  .questions-container-btns { flex-wrap: wrap; justify-content: flex-start; }
+  .category-and-difficult-container { flex-wrap: wrap; gap: 8px; }
+}
+
+@media (max-width: 480px) {
+  .questions-category-difficulty-container { margin-top: 24px; padding: 12px; }
+  .category-container, .difficulty-container, .question-lower-content { flex-wrap: wrap; gap: 8px; }
+  .question { align-items: flex-start; gap: 10px; }
+  .question-point-container { flex: 0 0 auto; margin-top: 0; }
+  .question-content { min-width: 0; }
 }

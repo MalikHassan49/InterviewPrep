@@ -145,6 +145,8 @@
 
 .selected-file-container {
   margin-top: 10px;
+  width: 100%;
+  min-width: 0;
 }
 
 .selected-file-container p {

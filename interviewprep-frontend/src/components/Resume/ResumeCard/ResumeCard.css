@@ -59,6 +59,7 @@
   background-color: rgb(219, 222, 236, 0.5);
   padding: 4px 8px;
   border-radius: 20px;
+  flex: 0 0 auto;
 }
 
 .circle-check-container .circle-check {
@@ -87,6 +88,7 @@
   border-radius: 35%;
   color: #4361ee;
   background-color: rgb(67, 97, 238, 0.15);
+  flex: 0 0 auto;
 }
 
 .resume-name p {
@@ -99,6 +101,12 @@
   justify-content: start;
   align-items: center;
   text-align: center;
+  min-width: 0;
+}
+
+.resume-data-container {
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .resume-size-date p {

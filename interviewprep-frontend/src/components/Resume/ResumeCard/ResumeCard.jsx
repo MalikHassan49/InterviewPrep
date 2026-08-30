@@ -121,7 +121,7 @@ function ResumeCard({ resume, setResume, setIsReplacing, setIsAnalyzing, isAnaly
               </div>
               <div className='resume-data-container'>
                 <div className='resume-name'>
-                  <p>{resume.originalName}</p>
+                  <p className='truncate-filename' title={resume.originalName}>{resume.originalName}</p>
                 </div>
                 <div className='resume-size-date'>
                   <p>{fileSizeMB} MB · Uploaded {uploadDate}</p>

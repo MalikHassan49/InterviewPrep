@@ -114,7 +114,8 @@ function ResumeAnalysis() {
               <div className='pdf-name-date-container'>
                 <p>
                   <FileText className='resume-analysis-file-text-icon' />
-                  {resume.originalName} <span className='dot'>.</span>
+                  <span className='truncate-filename' title={resume.originalName}>{resume.originalName}</span>
+                  <span className='dot'>.</span>
                 </p>
                 <p>
                   <Calendar className='resume-analysis-calendar-icon' />

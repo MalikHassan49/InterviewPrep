@@ -34,11 +34,14 @@
   display: flex;
   flex-direction: column;
   align-items: start;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .resume-analysis-btns {
   display: flex;
   gap: 10px;
+  flex: 0 0 auto;
 }
 
 .resume-analysis-file-text-icon {
@@ -60,6 +63,8 @@
   align-items: center;
   font-size: 14px;
   color: gray;
+  width: 100%;
+  min-width: 0;
 }
 
 .pdf-name-date-container p {
@@ -67,6 +72,23 @@
   justify-content: center;
   align-items: center;
   gap: 6px;
+}
+
+.pdf-name-date-container p:first-child {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.pdf-name-date-container p:first-child .truncate-filename {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.pdf-name-date-container p:last-child,
+.resume-analysis-file-text-icon,
+.resume-analysis-calendar-icon,
+.dot {
+  flex: 0 0 auto;
 }
 
 .reanalyze-btn,

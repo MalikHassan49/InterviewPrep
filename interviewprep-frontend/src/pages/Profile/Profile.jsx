@@ -179,7 +179,7 @@ function Profile() {
                   <FileText className='user-profile-filetext-icon' />
                 </div>
                 <div className='user-profile-lower-inner-right-container'>
-                  <div className='resume-name'>{profile?.resume?.originalName}</div>
+                  <div className='resume-name truncate-filename' title={profile?.resume?.originalName}>{profile?.resume?.originalName}</div>
                   <div>
                     <p className='resume-upload-date'>Uploaded {
                       new Date(profile?.resume?.uploadedAt).toLocaleString()

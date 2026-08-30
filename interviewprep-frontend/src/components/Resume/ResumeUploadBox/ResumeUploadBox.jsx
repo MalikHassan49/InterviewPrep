@@ -144,7 +144,7 @@ function ResumeUploadBox({ setResume, setIsReplacing, isReplacing = false, setAn
                 {
                   selectedFile && (
                     <div className='selected-file-container'>
-                      <p>Selected File: {selectedFile.name}</p>
+                      <p className='truncate-filename' title={selectedFile.name}>Selected File: {selectedFile.name}</p>
                     </div>
                   )
                 }

@@ -75,11 +75,21 @@
 }
 
 .pdf-name-date-container p:first-child {
+  display: grid;
+  grid-template-columns: 13px minmax(0, 1fr) auto;
+  width: 100%;
   min-width: 0;
   flex: 1 1 auto;
+  overflow: hidden;
 }
 
 .pdf-name-date-container p:first-child .truncate-filename {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   min-width: 0;
   flex: 1 1 auto;
 }
